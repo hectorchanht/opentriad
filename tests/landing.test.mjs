@@ -80,7 +80,7 @@ function loadAnalytics({ storage = {}, dnt = null, beacon = true, storageBlocked
   const deliver = (how, url, body) => { via.push(how); sent.push({ url, ...JSON.parse(body) }); };
   const document = { documentElement: { lang: 'en' }, visibilityState: 'visible', addEventListener: listen };
   const navigator = { doNotTrack: dnt };
-  if (beacon) navigator.sendBeacon = (url, blob) => { deliver('beacon', url, blob.text); return true; };
+  if (beacon) navigator.sendBeacon = (url, blob) => { if (beacon === 'full') return false; deliver('beacon', url, blob.text); return true; };
   const localStorage = {
     getItem: (k) => { if (storageBlocked) throw new Error('blocked'); return storage[k] ?? null; },
     setItem: (k, v) => { if (storageBlocked) throw new Error('blocked'); storage[k] = v; },
@@ -155,6 +155,21 @@ test('blocked storage does not break the page; fetch is used without sendBeacon'
   p.tick();
   assert.deepEqual(p.events(), ['session_start', 'pageview']);
   assert.deepEqual(p.via, ['fetch']);
+});
+
+test('a beacon the browser refuses is sent by fetch instead, once', () => {
+  const p = loadAnalytics({ beacon: 'full' });
+  p.tick();
+  assert.deepEqual(p.events(), ['session_start', 'pageview']);
+  assert.deepEqual(p.via, ['fetch']);
+});
+
+test('ten queued events go out at once, without waiting for the 5 s flush', () => {
+  const p = loadAnalytics();
+  for (let i = 3; i < 10; i++) p.DA.track('e' + i);
+  assert.equal(p.events().length, 0);
+  p.DA.track('e10');
+  assert.equal(p.events().length, 10);
 });
 
 test('clicks report other hosts only, and data-cta ids', () => {
