@@ -38,8 +38,17 @@ export function counts(data) {
   return { cards: data.cards.length, queue: data.queue.length, waiting: data.queue.filter((q) => !q.card).length };
 }
 
+/** What the home page says about the queue: [list, status]. An empty queue and a queue of one need their own words. */
+function queueWords({ queue, waiting }) {
+  if (!waiting) return [[`All ${queue} traditions on the list now have a card.`, `清單共 ${queue} 項，均已有卡片。`],
+    [`All ${queue} entries in the excavation queue now have a card.`, `待發掘清單共 ${queue} 項，均已有卡片。`]];
+  const be = waiting === 1 ? 'is' : 'are';
+  return [[`${queue} traditions are on the list, and ${waiting} ${be} still to be researched. A name here is a plan, not a finding.`, `清單共 ${queue} 項，尚有 ${waiting} 項有待研究。列名僅屬計劃，並非結論。`],
+    [`${waiting} of the ${queue} entries in the excavation queue ${be} still to be researched.`, `待發掘清單 ${queue} 項之中，尚有 ${waiting} 項有待研究。`]];
+}
+
 function home(html, data) {
-  const c = counts(data), t = copyTable('a'), newest = data.cards.at(-1);
+  const c = counts(data), t = copyTable('a'), newest = data.cards.at(-1), [list, waiting] = queueWords(c);
   const section = ['<section class="block" id="archive">',
     t.el('h2', ['THE ARCHIVE', 'THE ARCHIVE 檔案庫']),
     t.el('p', [`Cards published: ${c.cards}. Every statement on a card says what kind of source stands behind it.`, `已發表卡片：${c.cards} 張。卡上每項陳述，均標明來源屬哪一類。`]),
@@ -48,7 +57,7 @@ function home(html, data) {
       return cards.length ? [t.el('h3', name), ...cards.map((k) => `<a class="entry" href="/${k.slug}">${t.el('strong', k.title)} ${original(k)}${t.el('span', k.description, ' class="sum"')}</a>`)] : [];
     }),
     `<h3 id="queue" data-i18n="aq">${(t.en.aq = 'The excavation queue')}</h3>`,
-    t.el('p', [`${c.queue} traditions are on the list, and ${c.waiting} are still to be researched. A name here is a plan, not a finding.`, `清單共 ${c.queue} 項，尚有 ${c.waiting} 項有待研究。列名僅屬計劃，並非結論。`], ' class="sub"'),
+    t.el('p', list, ' class="sub"'),
     '<ol class="road queue">',
     ...data.queue.map((q) => `<li>${q.card ? t.el('a', q.name, ` href="/${q.card}"`) : t.el('span', q.name)}</li>`),
     '</ol>', '</section>'].join('\n    ').replace(/\n {4}(?=<\/section>)/, '\n  ');
@@ -56,8 +65,8 @@ function home(html, data) {
   const one = c.cards === 1, hk = data.cards.filter((k) => k.chapter === 'hong-kong').length;
   const status = {
     statusLine: [`The archive is open: ${c.cards} card${one ? '' : 's'} published (${newest.checked})`, `檔案庫已開：已發表 ${c.cards} 張卡（${newest.checked}）`],
-    statusBody: [`Newest card: ${newest.title[0]}. ${c.waiting} of the ${c.queue} entries in the excavation queue are still to be researched. The Hong Kong chapter has ${hk} card${hk === 1 ? '' : 's'} so far. The rest of it and the other founding chapters are drafted but not published here yet: each card is checked against its sources first. Fiction is never presented as fact.`,
-      `最新卡片：${newest.title[1]}。待發掘清單 ${c.queue} 項之中，尚有 ${c.waiting} 項有待研究。香港旗艦章現有 ${hk} 張卡；該章餘下卡片及其餘創始章節已有草稿，但尚未在此發表：每張卡須先核對來源。虛構絕不當作史實。`],
+    statusBody: [`Newest card: ${newest.title[0]}. ${waiting[0]} The Hong Kong chapter has ${hk} card${hk === 1 ? '' : 's'} so far. The rest of it and the other founding chapters are drafted but not published here yet: each card is checked against its sources first. Fiction is never presented as fact.`,
+      `最新卡片：${newest.title[1]}。${waiting[1]}香港旗艦章現有 ${hk} 張卡；該章餘下卡片及其餘創始章節已有草稿，但尚未在此發表：每張卡須先核對來源。虛構絕不當作史實。`],
   };
   html = swap(html, /(?<=<!--archive-->)[\s\S]*?(?=<!--\/archive-->)/, `\n  ${section}\n  `);
   for (const [i, l] of ['en', 'zh'].entries()) {

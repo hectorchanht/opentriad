@@ -56,16 +56,27 @@ test('a claim with no source, an unknown label, a missing language or a missing 
 });
 
 test('counts on the home page follow the data', () => {
-  const now = counts(data);
-  assert.equal(now.queue, 11);
-  const d = copy();
-  d.cards.push({ ...structuredClone(d.cards[0]), slug: 'next-card', checked: '2030-02-03' });
-  d.queue.find((q) => !q.card).card = 'next-card';
-  const html = build(d, index)['index.html'];
-  const en = table(html).en, status = `${en.statusLine} ${en.statusBody}`;
-  assert.match(status, new RegExp(`${now.cards + 1} cards published \\(2030-02-03\\)`));
-  assert.match(status, new RegExp(`${now.waiting - 1} of the 11 entries`));
-  assert.match(html, /<a href="\/next-card"/);
+  assert.equal(counts(data).queue, 11);
+  // a queue with several, one and no entries waiting: each needs its own words, in both languages
+  const home = (waiting) => {
+    const d = copy();
+    d.cards.push({ ...structuredClone(d.cards[0]), slug: 'next-card', checked: '2030-02-03' });
+    d.queue.forEach((q, i) => { if (i < waiting) delete q.card; else q.card = 'next-card'; });
+    const html = build(d, index)['index.html'], { en, zh } = table(html);
+    return { html, en: `${en.statusLine} ${en.statusBody}`, zh: zh.statusBody, list: html.match(/id="queue"[\s\S]*?class="sub"[^>]*>([^<]+)/)[1] };
+  };
+  const two = home(2), one = home(1), none = home(0);
+  assert.match(two.en, new RegExp(`${data.cards.length + 1} cards published \\(2030-02-03\\)`));
+  assert.match(two.en, /2 of the 11 entries in the excavation queue are still/);
+  assert.match(two.list, /and 2 are still to be researched/);
+  assert.match(one.en, /1 of the 11 entries in the excavation queue is still/);
+  assert.match(one.list, /and 1 is still to be researched/);
+  assert.match(one.zh, /尚有 1 項/);
+  assert.match(none.en, /All 11 entries in the excavation queue now have a card/);
+  assert.match(none.list, /^All 11 traditions on the list now have a card\.$/);
+  assert.match(none.zh, /11 項，均已有卡片/);
+  for (const t of [none.en, none.list, none.zh]) assert.doesNotMatch(t, /still to be researched|有待研究|\b0 /);
+  assert.match(none.html, /<a href="\/next-card"/);
 });
 
 test('home lists every card once, under its own chapter, and counts the Hong Kong chapter', () => {
@@ -335,6 +346,29 @@ test('each card: both languages, static text equals the English table, own head,
     const png = fs.readFileSync(new URL(`../og-${slug}.png`, import.meta.url));
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   }
+});
+
+test('the Brazil card: the dead on every side are counted, the accused are not named, and the founding story stays a legend', () => {
+  const card = data.cards.find((c) => c.slug === 'brazil');
+  const claims = card.sections.flatMap((s) => s.claims), section = (id) => card.sections.find((s) => s.id === id).claims;
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/^Did the police kill all 111/, /^Is it over/, /^Did the massacre create the PCC/, /^An army or a brotherhood/, /^Did the PCC bring murder down/, /^How many died/, /^Is that book a record/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/begins with a football match/).label, 'legend');
+  assert.equal(only(/told her at the wake/).label, 'oral');
+  filmsProveNothing(claims);
+  // the prison killings and May 2006 rest on the commission, the council, scholars and the press, never on a film or Wikipedia
+  for (const id of ['carandiru', 'verdicts', 'may', 'mothers']) for (const c of section(id)) for (const s of c.sources) assert.doesNotMatch(s, /^(film|wiki)-/, `${s}: ${c.text[0]}`);
+  // prisoners, public servants and civilians who died are named in both languages
+  for (const name of ['Jorge Sakai', 'Luiz Granja da Silva Neto', 'José Ismael Pedrosa', 'João Alberto da Costa', 'Edson Rogério Silva dos Santos', 'Mateus Andrade de Freitas', 'Israel Alves de Souza']) assert.ok(claims.some((c) => c.text.every((t) => t.includes(name))), name);
+  const numbers = (re, ...ns) => { for (const t of only(re).text) for (const n of ns) assert.ok(t.includes(n), `${n} in ${t}`); };
+  numbers(/^Did the police kill all 111/, '111', '103', '102');
+  numbers(/^How many died/, '564', '505', '59', '439');
+  // leaders, accused and convicted people stay unnamed, in the text and in the source names
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Marcola|Camacho|Carambola|Geleião|Felício|Cesinha|Mizael|Ubiratan|Guimarães|Lamberto|Bolsonaro/);
+  // no rite, and no poverty, colour or neighbourhood in any claim
+  assert.doesNotMatch(claims.map((c) => c.text).flat().join(' '), /baptis|blood|\bpoor\b|poverty|favela|slum|\bblack\b|歃血|洗禮|貧|黑人/i);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('Brazil')).card, 'brazil');
 });
 
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
