@@ -9,6 +9,7 @@
   "chapters": {
     "hong-kong": ["Hong Kong", "香港"],
     "italy": ["Italy", "意大利"],
+    "japan": ["Japan", "日本"],
     "queue": ["From the excavation queue", "出自待發掘清單"]
   },
   "queue": [
@@ -1591,6 +1592,85 @@
         { "id": "two-stories", "title": ["Two birth stories, far apart", "相隔萬里，兩個身世故事"], "claims": [
           { "label": "documented", "text": ["Garetto and Martínez Reche themselves set the three knights beside the triads’ legend of rebel monks. Both tell of a wrong that power will not put right, a journey, and a new brotherhood.", "Garetto 與 Martínez Reche 亦把三騎士與三合會之僧人起義傳說相提並論：同是權貴不義、沉冤莫白，繼而流離，終成新盟。"], "sources": ["garetto"] },
           { "label": "uncertain", "text": ["Why do such stories look alike? Their reading is that a noble birth makes an outlaw order look lawful. It is persuasive, and it is a reading. We found nothing that links the two legends directly.", "此類故事何以相似？兩位作者之解讀是：高貴身世，可令法外組織貌似正當。此說頗有說服力，惟終屬解讀。兩個傳說之間，本檔未見直接關聯。"], "sources": ["garetto"] }
+        ] }
+      ]
+    },
+    {
+      "slug": "japan",
+      "chapter": "japan",
+      "checked": "2027-01-01",
+      "title": ["Japan: gamblers, pedlars and a losing hand", "日本：博徒、香具師與一手輸牌"],
+      "original": "八九三",
+      "originalLang": "ja",
+      "description": ["Yakuza once meant worthless, and gokudō was an insult. The first dated papers on Japan’s gamblers and pedlars, beside the chivalry story told on stage and screen.", "「やくざ」原指無用，「極道」本是罵人話。本卡翻開日本博徒與香具師最早有日期可考之文書，並對照舞台與銀幕上之俠義故事。"],
+      "intro": ["Japan’s underworld is said to have two parents, the gambler and the pedlar, and one ideal, chivalry. This card starts with the words, opens the papers that carry a date, and then checks the ideal against them.", "相傳日本黑道有兩個源頭：博徒與香具師；又有一個理想：俠義。本卡先考字詞，再翻開有日期可考之文書，然後以此查證俠義之說。"],
+      "sources": {
+        "gyubamon": ["https://dl.ndl.go.jp/pid/1088126", "Arai Hakuga, Gyūbamon, preface dated 1755, pp. 29–30 of the 1911 reprint, National Diet Library (Japanese)", "新井白蛾《牛馬問》，1755 年自序，1911 年重刊本第 29 至 30 頁，日本國立國會圖書館（日文）"],
+        "dict-yakuza": ["https://kotobank.jp/word/%E3%82%84%E3%81%8F%E3%81%96-647826", "“Yakuza” in Nihon Kokugo Daijiten and the Heibonsha encyclopedia, Kotobank (Japanese)", "《日本國語大辭典》及平凡社《世界大百科事典》「やくざ」條，Kotobank（日文）"],
+        "dict-gokudo": ["https://kotobank.jp/word/%E6%A5%B5%E9%81%93", "“Gokudō” in Nihon Kokugo Daijiten, Kotobank (Japanese)", "《日本國語大辭典》「極道」條，Kotobank（日文）"],
+        "dict-tekiya": ["https://kotobank.jp/word/%E7%9A%84%E5%B1%8B", "“Tekiya” in Nihon Kokugo Daijiten, Kotobank (Japanese)", "《日本國語大辭典》「的屋」條，Kotobank（日文）"],
+        "ency-yashi": ["https://kotobank.jp/word/%E9%A6%99%E5%85%B7%E5%B8%AB", "“Yashi” in the Heibonsha and Shogakukan encyclopedias, Kotobank (Japanese)", "平凡社及小學館百科全書「香具師」條，Kotobank（日文）"],
+        "ency-bakuto": ["https://kotobank.jp/word/%E5%8D%9A%E5%BE%92", "“Bakuto” in the Heibonsha and Shogakukan encyclopedias, Kotobank (Japanese)", "平凡社及小學館百科全書「博徒」條，Kotobank（日文）"],
+        "ency-yakko": ["https://kotobank.jp/word/%E7%94%BA%E5%A5%B4", "“Machi-yakko” in the Heibonsha, Shogakukan and Britannica encyclopedias, Kotobank (Japanese)", "平凡社、小學館及大英百科全書「町奴」條，Kotobank（日文）"],
+        "yagihashi": ["https://seijo.repo.nii.ac.jp/records/901", "Yagihashi Nobuhiro, papers of the Chichibu pedlars, Jōmin Bunka 12, 1989 (Japanese)", "八木橋伸浩，秩父香具師文書資料報告，《常民文化》第 12 期，1989 年（日文）"],
+        "hill": ["https://storre.stir.ac.uk/handle/1893/1773", "Peter B. E. Hill, Botaiho, PhD thesis, University of Stirling, 2000, chapter 3", "Peter B. E. Hill，《Botaiho》，Stirling 大學博士論文，2000 年，第三章"],
+        "koshigaya": ["https://adeac.jp/koshigaya-city-digital-archives/texthtml/d000010/mp000010-100010/ht003630", "History of Koshigaya City on the Kantō patrol, Koshigaya digital archive (Japanese)", "《越谷市史》論關東取締出役，越谷市數碼檔案（日文）"],
+        "takahashi": ["https://www.tama-100.or.jp/cmsfiles/contents/0000000/676/16.pdf", "Takahashi Satoshi, lecture notes on the gamblers of the Kantō, 2012, pp. 72–73 (Japanese)", "高橋敏，關東博徒講座講義，2012 年，第 72 至 73 頁（日文）"],
+        "shrine": ["https://kunisada-akagi.jp/publics/index/12/", "Kunisada Akagi Shrine on Kunisada Chūji (Japanese)", "國定赤城神社，國定忠治簡介（日文）"],
+        "wiki-chuji": ["https://ja.wikipedia.org/wiki/%E5%9B%BD%E5%AE%9A%E5%BF%A0%E6%B2%BB", "“Kunisada Chūji”, Japanese Wikipedia, quoting Hagura’s diary of 1837", "日文維基百科「國定忠治」條，引羽倉簡堂 1837 年日記"],
+        "mizoguchi": ["https://gendai.media/articles/-/165231", "Mizoguchi Atsushi on the famine story, Gendai Media, 2026 (Japanese)", "溝口敦論忠治賑災之說，現代 Media，2026 年（日文）"],
+        "hatori": ["https://niigata-u.repo.nii.ac.jp/records/28608", "Hatori Takafusa on the play Kunisada Chūji, Niigata University, 2017 (Japanese)", "羽鳥隆英論舞台劇《國定忠治》，新潟大學，2017 年（日文）"],
+        "mitford": ["https://www.gutenberg.org/ebooks/13015", "A. B. Mitford, Tales of Old Japan, 1871, Project Gutenberg", "A. B. Mitford，《Tales of Old Japan》，1871 年，Project Gutenberg"],
+        "decree": ["https://dl.ndl.go.jp/pid/2938269", "Grand Council decree no. 1 of 4 January 1884, National Diet Library (Japanese)", "太政官布告第一號，1884 年 1 月 4 日，日本國立國會圖書館（日文）"],
+        "stats": ["https://dl.ndl.go.jp/pid/946278", "Cabinet Bureau of Statistics, criminal statistics, 1913, p. 26, National Diet Library (Japanese)", "內閣統計局刑事統計，1913 年，第 26 頁，日本國立國會圖書館（日文）"],
+        "wiki-rules": ["https://ja.wikipedia.org/wiki/%E8%B3%AD%E5%8D%9A%E7%8A%AF%E5%87%A6%E5%88%86%E8%A6%8F%E5%89%87", "“Gambling Offence Disposal Rules”, Japanese Wikipedia", "日文維基百科「賭博犯處分規則」條"],
+        "karuta": ["https://japanplayingcardmuseum.com/6-2-3-3-governmentalrule-punishing-professionalgamblers/", "Japan Playing Card Museum on the rules of 1884 (Japanese)", "日本かるた文化館論 1884 年規則（日文）"],
+        "npa": ["https://www.npa.go.jp/hakusyo/h01/h010101.html", "National Police Agency, white paper 1989, chapter 1, section 1 (Japanese)", "警察廳，1989 年《警察白書》第一章第一節（日文）"],
+        "law": ["https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/12019910515077.htm", "Law 77 of 15 May 1991, House of Representatives (Japanese)", "1991 年 5 月 15 日第 77 號法律，日本眾議院（日文）"],
+        "npa93": ["https://www.npa.go.jp/hakusyo/h05/h050100.html", "National Police Agency, white paper 1993, chapter 1 (Japanese)", "警察廳，1993 年《警察白書》第一章（日文）"],
+        "film-hishakaku": ["https://eiga.com/movie/69932/", "Theatre of Life: Hishakaku, Toei, 1963, synopsis at Eiga.com (Japanese)", "《人生劇場 飛車角》，東映，1963 年，Eiga.com 劇情簡介（日文）"],
+        "nippon": ["https://www.nippon.com/en/features/c04204/", "“Outlaw Appeal: The Yakuza in Film and Print”, Nippon.com, 2017", "〈Outlaw Appeal: The Yakuza in Film and Print〉，Nippon.com，2017 年"],
+        "itami": ["https://www.encyclopedia.com/people/literature-and-arts/film-and-television-biographies/juzo-itami", "“Juzo Itami”, International Dictionary of Films and Filmmakers, Encyclopedia.com", "「Juzo Itami」條，International Dictionary of Films and Filmmakers，Encyclopedia.com"]
+      },
+      "sections": [
+        { "id": "words", "title": ["Two words that began as insults", "兩個詞，原是罵人話"], "claims": [
+          { "label": "documented", "text": ["The oldest use of <em>yakuza</em> given by the dictionary Nihon Kokugo Daijiten is from a puppet play of 1736. There it means bad, useless, worthless.", "《日本國語大辭典》所錄「やくざ」最早用例，出自 1736 年一齣淨瑠璃，意指差劣、無用、不值一文。"], "sources": ["dict-yakuza"] },
+          { "label": "documented", "text": ["In 1755 the scholar Arai Hakuga wrote down what his late father had told him. In a three-card game, eight, nine and three make twenty, which counts for nothing. Gamblers therefore called anything bad <em>ya-ku-za</em>, 8-9-3, and by then everyone said it.", "1755 年，學者新井白蛾記下亡父所言：有一種三張牌賭法，八、九、三合共二十，等於零點。賭徒遂以「八九三」（ya-ku-za）暗指一切壞事物，其時已成天下常語。"], "sources": ["gyubamon"] },
+          { "label": "uncertain", "text": ["Is the card game the true origin? Most reference works accept it. But Arai’s account is a memory, written nineteen years after the play, and it explains a word for bad things. It does not yet call the gambler himself a yakuza.", "語源真是紙牌？工具書多從此說。然而新井所記屬父輩回憶，成書亦晚於該劇十九年；所釋者是「壞事物」，尚未以此詞稱呼賭徒本人。"], "sources": ["gyubamon", "dict-yakuza"] },
+          { "label": "documented", "text": ["<em>Gokudō</em> is written with characters that can be read as “the extreme way”. The dictionary’s first examples, from plays of about 1698 and 1712, use it as abuse, for a person of loose and dissolute life.", "「極道」二字，望文生義，似指「道之極致」。辭典最早用例見於約 1698 年及 1712 年之淨瑠璃，皆為罵人語，指放蕩不檢之徒。"], "sources": ["dict-gokudo"] },
+          { "label": "uncertain", "text": ["When did the insults become names that people took for themselves? The dictionary’s first example for yakuza as a person is from 1754, and its wording can be read either way. We found no dated paper that shows the change.", "罵人話何時變成自稱？辭典以 1754 年一句為「やくざ」指人之首例，但該句兩解皆通。本檔未見有日期之文書可證其轉變。"], "sources": ["dict-yakuza"] }
+        ] },
+        { "id": "pedlars", "title": ["The pedlars: a rule book from the market", "香具師：市集中之行規"], "claims": [
+          { "label": "legend", "text": ["The pedlars’ own secret scroll says that their trade began with a spy of the shogun Minamoto no Yoritomo, who sold medicine as he travelled. Another tale goes back to the sons of Prince Shōtoku. The Heibonsha encyclopedia repeats both and vouches for neither.", "香具師秘傳書卷自述：始祖奉源賴朝密令，沿途賣藥，暗中查訪。另一說上溯至聖德太子二子。平凡社百科全書兩說並錄，均不予確認。"], "sources": ["ency-yashi"] },
+          { "label": "documented", "text": ["In the silk country of Chichibu, not far from Edo, a pedlars’ guild kept its papers. A register of 1814 lists thirteen trades, among them sword-drawing shows, tooth powder, street healing, oranges and face powder, and ties nearly all of them to the sale of medicine.", "江戶附近秩父盛產絲綢，當地香具師公會保存歷代文書。1814 年名冊列出十三行當：拔刀表演、牙粉、街頭療治、蜜柑、脂粉等，幾乎全部歸入賣藥一途。"], "sources": ["yagihashi"] },
+          { "label": "documented", "text": ["The same papers hold their rules. No counterfeit medicine. No forced selling or forced buying. No quarrels at markets and festivals. A member who falls sick away from home is to be visited and nursed.", "同一批文書載有行規：不得販賣假藥，不得強賣強買，市集祭典不得爭吵；同行客途患病，須探望照料。"], "sources": ["yagihashi"] },
+          { "label": "uncertain", "text": ["Did the government recognise them? The register says that the thirteen trades were settled in the eleventh month of 1735. Peter Hill writes that by 1740 the shogunate had made leading bosses supervisors of street trade. The first is the guild’s own word, set down some eighty years later. We have not seen an official paper of that date.", "官府曾否承認？名冊稱十三行當於 1735 年十一月議定；Peter Hill 則指，至 1740 年幕府已委有勢力之頭目監管露天買賣。前者屬公會自述，且事隔約八十年方記下；當年官方文書，本檔未見。"], "sources": ["yagihashi", "hill"] },
+          { "label": "documented", "text": ["The name <em>tekiya</em> is younger. The dictionary’s first example is from a book of 1928 to 1929. One encyclopedia puts the word in the later 19th century. The Chichibu papers speak of <em>kōgu</em>, the incense and medicine trade.", "「的屋」（tekiya）之稱則較晚出。辭典首例出自 1928 至 1929 年作品；另有百科全書指十九世紀後半已用。秩父文書所用者，是「香具」。"], "sources": ["dict-tekiya", "ency-yashi", "yagihashi"] }
+        ] },
+        { "id": "gamblers", "title": ["The gamblers: what the officials wrote", "博徒：官府筆下"], "claims": [
+          { "label": "documented", "text": ["In 1805 the shogunate set up a small patrol for the eight provinces around Edo. Its officers could enter any lord’s land. Homeless men and gamblers, thickest in the silk and hot-spring country north of the city, were its main concern.", "1805 年，幕府設「關東取締出役」，巡察江戶周圍八州，可進入任何領主轄地。北面絲織與溫泉之鄉，無宿者與博徒最多，正是取締重點。"], "sources": ["koshigaya"] },
+          { "label": "documented", "text": ["In 1826 came an edict against carrying long side-swords, spears or guns. The penalty was death or another heavy punishment, whether or not the carrier had done any other wrong.", "1826 年再頒禁令：凡佩長脇差或攜槍矛、火器遊走者，不論有無作惡，一律處死或處以重刑。"], "sources": ["koshigaya"] },
+          { "label": "documented", "text": ["In 1849 officers called up men from 76 villages to take one gambler, Seiriki Tomigorō. He held out for 52 days and then shot himself. The historian Takahashi Satoshi traces the gamblers’ “Water Margin” legend to that siege.", "1849 年，官差徵召七十六村人手圍捕博徒勢力富五郎。對峙五十二日後，富五郎以火槍自盡。史家高橋敏指，博徒之「水滸傳」傳說即由此役而起。"], "sources": ["takahashi"] },
+          { "label": "documented", "text": ["Kunisada Chūji, the most famous gambler of all, was arrested in 1850 while ill in a village headman’s house. He was crucified at the Ōdo barrier at the end of that lunar year, in January 1851. He had killed a rival in 1834; the sentence was for breaking through the barrier, the gravest charge.", "最負盛名之博徒國定忠治，1850 年臥病村長家中時被捕，同年歲末（西曆 1851 年 1 月）於大戶關所處磔刑。他曾於 1834 年殺害對頭；判刑則取最重一項罪名：闖關。"], "sources": ["takahashi", "shrine", "wiki-chuji"] }
+        ] },
+        { "id": "chivalry", "title": ["The chivalry story, checked", "俠義之說，逐項查證"], "claims": [
+          { "label": "legend", "text": ["The story: in old Edo the <em>machi-yakko</em>, brave townsmen, stood up to bullying samurai. They treated the oppressor as an enemy and helped the weak “as a father does his child”. Their chief was Banzuiin Chōbei. Today’s yakuza, the story goes on, are their heirs.", "相傳昔日江戶有「町奴」，皆市井豪傑，挺身對抗橫行武士，視欺壓者為敵，扶助弱小「如父待子」，首領為幡隨院長兵衛。今日極道，即自稱其後人。"], "sources": ["mitford", "hill"] },
+          { "label": "documented", "text": ["The Heibonsha encyclopedia describes the <em>machi-yakko</em> as townsmen in odd dress who banded together and lived as ruffians. It says that the kabuki plays prettified them. Chōbei was real enough to be murdered, in 1657.", "平凡社百科全書筆下之町奴，是奇裝結黨、行事無賴之市民，並指歌舞伎所演多屬美化。長兵衛則確有其人，1657 年遇害。"], "sources": ["ency-yakko"] },
+          { "label": "documented", "text": ["Hill calls the descent a “Robin Hood mythology”. The bands, he writes, were wiped out in the late 17th century, and in dress and ritual today’s gangs may have more in common with the samurai bullies. The encyclopedias differ on the end: one has the bands all but gone by 1686, another says they were never fully rooted out.", "Hill 稱此世系為「羅賓漢神話」：町奴早於十七世紀末已遭剿滅；論衣着與儀式，今日幫派或許更似當年橫行之武士。至於町奴下場，百科全書說法不一：一稱 1686 年前後幾近絕跡，一稱始終未能根絕。"], "sources": ["hill", "ency-bakuto", "ency-yakko"] },
+          { "label": "uncertain", "text": ["Did Chūji feed the hungry? In 1837 the official Hagura Kandō noted in his diary that a bandit called Chūji had several times given relief to the poor. The writer Mizoguchi Atsushi calls the best-known version, in which he sells an heirloom sword, a complete lie, and shows that its figures are impossible. Both can be right. We know the diary only as quoted.", "忠治可曾賑濟饑民？1837 年，代官羽倉簡堂在日記寫道，山中有賊名忠二，屢次救濟孤貧。作家溝口敦則指流傳最廣之變賣家傳寶刀一說純屬虛構，並證明所列數字不可能成立。兩者未必矛盾。該日記本檔僅見引文。"], "sources": ["wiki-chuji", "mizoguchi"] }
+        ] },
+        { "id": "screen", "title": ["On stage and screen", "舞台與銀幕"], "claims": [
+          { "label": "documented", "text": ["The stage got there first. In August 1919 the Shinkokugeki company put on <em>Kunisada Chūji</em>, with Sawada Shōjirō in the lead, and in 1924 it became a silent film.", "舞台先行一步。1919 年 8 月，新國劇劇團公演《國定忠治》，澤田正二郎主演；1924 年改編為默片。"], "sources": ["hatori"] },
+          { "label": "fiction", "text": ["In <em>Theatre of Life: Hishakaku</em> (Toei, 1963) a gambler on the run is sheltered by a boss. When a feud breaks out he owes a debt for a night’s lodging and a meal, so he joins the attack.", "《人生劇場 飛車角》（東映，1963 年）講述一名逃亡賭徒獲老大收留。其後兩幫相爭，他為報一宿一飯之恩，加入廝殺。"], "sources": ["film-hishakaku"] },
+          { "label": "documented", "text": ["The studio turned the formula into a craze. The critic Mark Schilling writes that such heroes defended helpless widows and exploited workers, and that the films of the 1970s then threw out much of the “mythological baggage”. The turning point, in January 1973, was called <em>Battles Without Honor and Humanity</em>.", "此一程式大受歡迎。影評人 Mark Schilling 寫道，片中英雄保護孤苦寡婦與受剝削工人；至 1970 年代，新片拋開大部分「神話包袱」。轉捩之作於 1973 年 1 月上映，片名正是《無仁義之戰》。"], "sources": ["nippon"] },
+          { "label": "documented", "text": ["In 1992 the director Itami Jūzō released <em>Minbo</em>, a comedy about a lawyer who stands up to yakuza extortion. Days later he was slashed in the face and neck, allegedly by gang members. He survived, and went on making films.", "1992 年，導演伊丹十三推出喜劇《民暴之女》，講述女律師力抗極道勒索。上映數日後，他臉頸遭利刃割傷，據稱為幫派中人所為。他大難不死，其後繼續拍片。"], "sources": ["itami"] }
+        ] },
+        { "id": "law", "title": ["The law and the numbers", "法律與數字"], "claims": [
+          { "label": "documented", "text": ["On 4 January 1884 the Meiji government took gambling out of the courts and gave it to the police. Anyone who gambled faced up to four years. A gambler who gathered a band, ran a den, carried weapons or swaggered about the neighbourhood faced up to ten.", "1884 年 1 月 4 日，明治政府將賭博案件由法院移交警察處分。參與賭博者，最高囚四年；博徒若結黨、開賭、攜兇器或橫行鄰里，最高囚十年。"], "sources": ["decree"] },
+          { "label": "documented", "text": ["Government tables count 27,932 people punished in the first year and 33,765 in the second. Japanese Wikipedia gives about 33,000 arrests for the first year alone; the tables fit the second year better. The rules were repealed in June 1889.", "官方統計載，首年受罰者 27,932 人，次年 33,765 人。日文維基百科稱僅首年已拘捕約三萬三千人，此數與次年統計較為吻合。規則於 1889 年 6 月廢除。"], "sources": ["stats", "wiki-rules"] },
+          { "label": "documented", "text": ["The Japan Playing Card Museum’s history objects to those rules: no trial, no defence, no appeal. Its example is Shimizu no Jirochō, a former boss sentenced to seven years although, it says, he had already left the trade. He was out in 1885.", "日本かるた文化館之史論批評該規則：無審訊，無辯護，亦無上訴。所舉例子為清水次郎長，此人曾為頭目，據稱早已洗手，仍被判七年，1885 年獲釋。"], "sources": ["karuta"] },
+          { "label": "uncertain", "text": ["Is there one unbroken line from the gamblers of Edo to the gangs of today? The police white paper of 1989 names old gamblers and pedlars, but adds a third root: the street gangs of the ruins after 1945. Hill starts the history of the modern gangs in that year. The names are old. How much else is, remains open.", "由江戶博徒到今日幫派，是否一脈相承？1989 年《警察白書》除博徒與的屋外，另舉第三源頭：戰後廢墟中之愚連隊。Hill 亦以 1945 年為現代幫派史開端。名號固然古老，其餘有多少真正承自舊時，尚無定論。"], "sources": ["npa", "hill"] },
+          { "label": "documented", "text": ["The law of 1991, in force from March 1992, does not mention chivalry. It defines a <em>bōryokudan</em>, a violent group, by what its members do: a body likely to encourage them to commit violent offences collectively or habitually.", "1991 年立法，翌年 3 月施行，條文不談俠義，只看行為：凡有助長成員集體或慣常作出暴力不法行為之虞者，即屬「暴力團」。"], "sources": ["law", "npa93"] }
         ] }
       ]
     }

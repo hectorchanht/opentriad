@@ -475,8 +475,30 @@ test('home says how many cards the Italy chapter has, next to Hong Kong', () => 
   const d = copy(), n = data.cards.filter((c) => c.chapter === 'italy').length;
   d.cards.push({ ...structuredClone(d.cards.find((c) => c.chapter === 'italy')), slug: 'one-more' });
   const { en, zh } = table(build(d, index)['index.html']);
-  assert.match(en.statusBody, new RegExp(`the Italy chapter has ${n + 1}\\.`));
+  assert.match(en.statusBody, new RegExp(`the Italy chapter has ${n + 1} and`));
   assert.match(zh.statusBody, new RegExp(`意大利章現有 ${n + 1} 張`));
+});
+
+test('the Japan card: the insults keep their dates, the knightly descent stays a legend, open questions stay open, and no gang of today is named', () => {
+  const { card, claims, only } = open('japan');
+  filmsProveNothing(claims);
+  for (const re of [/^Is the card game/, /^When did the insults/, /^Did the government recognise/, /^Did Chūji feed/, /^Is there one unbroken line/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const re of [/secret scroll/, /^The story: in old Edo/]) assert.equal(only(re).label, 'legend', String(re));
+  assert.equal(only(/Hishakaku/).label, 'fiction');
+  for (const [re, facts] of [[/^The oldest use/, ['1736']], [/^In 1755/, ['1755']], [/plays of about/, ['1698', '1712']], [/^Did the government/, ['1735', '1740']], [/^In 1805/, ['1805']], [/^In 1826/, ['1826']], [/^Kunisada/, ['1850', '1851', '1834']], [/^On 4 January/, ['1884']], [/^Government tables/, ['27,932', '33,765', '1889']], [/^The law of 1991/, ['1991']]])
+    for (const t of only(re).text) for (const f of facts) assert.ok(t.includes(f), `${f} in ${t}`);
+  // no present-day group or its people, and no rite
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text)].flat().join(' ');
+  assert.doesNotMatch(shown, /-gumi|-kai\b|山口組|住吉会|住吉會|稲川|稻川|後藤組|Taoka|田岡|sakazuki|盃|yubitsume|斷指/i);
+});
+
+test('home counts the Japan chapter after Italy, and lists it there', () => {
+  const d = copy(), n = d.cards.filter((c) => c.chapter === 'japan').length;
+  assert.deepEqual(Object.keys(d.chapters).slice(0, 3), ['hong-kong', 'italy', 'japan']);
+  d.cards.push({ ...d.cards.find((c) => c.slug === 'japan'), slug: 'second-japan' });
+  const words = table(build(d, index)['index.html']);
+  assert.ok(words.en.statusBody.includes(`and the Japan chapter has ${n + 1}.`));
+  assert.ok(words.zh.statusBody.includes(`日本章現有 ${n + 1} 張；`));
 });
 
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
