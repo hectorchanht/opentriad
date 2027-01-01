@@ -155,7 +155,8 @@
         "zhwiki": ["https://zh.wikipedia.org/wiki/%E4%B8%89%E5%90%88%E6%9C%83", "Chinese Wikipedia, “三合會”, for the explanations in circulation", "中文維基百科「三合會」條目，僅用以記錄坊間說法"],
         "ubc": ["https://ojs.library.ubc.ca/index.php/bcstudies/article/download/197457/192405/247437", "BC Studies, article on Sun Yat-sen and the Chee Kung Tong in Canada", "《BC Studies》論文，述孫中山與加拿大致公堂"],
         "ketOn": ["https://sunyatsenhawaii.org/2008/10/22/fifth-visit-september-1903-march-1904/3/", "Sun Yat-sen in Hawaii, fifth visit, September 1903 to March 1904", "「孫中山在夏威夷」網站：第五次到訪，1903 年 9 月至 1904 年 3 月"],
-        "legco": ["https://www.legco.gov.hk/yr02-03/english/bc/bc55/papers/bc55-113-e.pdf", "Hong Kong Legislative Council paper on the history of the Societies Ordinance, 2003", "香港立法會文件：《社團條例》背景資料，2003 年（英文）"]
+        "legco": ["https://www.legco.gov.hk/yr02-03/english/bc/bc55/papers/bc55-113-e.pdf", "Hong Kong Legislative Council paper on the history of the Societies Ordinance, 2003", "香港立法會文件：《社團條例》背景資料，2003 年（英文）"],
+        "fraser": ["https://eprints.gla.ac.uk/265921/", "Fraser, Laidler and Leung, “A genealogy of gangs in Hong Kong”, 2021, author manuscript", "Fraser、Laidler、Leung，〈A genealogy of gangs in Hong Kong〉，2021 年，作者稿"]
       },
       "sections": [
         {
@@ -202,7 +203,7 @@
             { "label": "documented", "text": ["Stanton dates the society in Hong Kong “from the founding of the Colony”. A history of the courts finds it there by July 1842, and records a police raid on 31 October 1844 that took 17 members.", "Stanton 稱，此會在香港之歷史始於開埠。一部法院史則稱 1842 年 7 月已確有其會，並記 1844 年 10 月 31 日警察突擊搜查，拘捕會眾十七人。"], "sources": ["stanton", "norton"] },
             { "label": "documented", "text": ["The first law came on 8 January 1845. Ordinance No. 1 of that year made it a felony for any person “of Chinese origin” to belong to the Triad or another secret society: up to three years in prison, then a mark on the right cheek, as for army deserters, then expulsion.", "1845 年 1 月 8 日，首條法例出台。該年第 1 號條例規定，凡華人屬三合會或其他秘密會社者，即犯重罪：監禁最長三年，刑滿後依逃兵之例在右頰留下印記，再逐出香港。"], "sources": ["ordinance"] },
             { "label": "documented", "text": ["London objected. On 16 June 1845 a minister told the Commons that the ordinance was “in some respects objectionable”, and that the Governor would be told to issue another. A second ordinance, No. 12, followed in October. It covered the Triad Society only.", "倫敦不以為然。1845 年 6 月 16 日，官員於下議院承認該條例「有若干可議之處」，將指示總督另立新例。同年 10 月，第 12 號條例出台，只針對三合會。"], "sources": ["hansard", "norton"] },
-            { "label": "uncertain", "text": ["Did the branding end? Our two sources disagree. Norton-Kyshe says the October ordinance did away with it. Stanton says it stayed, on the arm instead of the cheek, if the judge chose. We have not yet read the full text of No. 12.", "烙印之刑是否廢除？兩書所記不同。Norton-Kyshe 稱 10 月新例已廢除；Stanton 則稱仍予保留，改烙手臂，由法官酌情決定。第 12 號條例全文，本檔尚未讀到。"], "sources": ["norton", "stanton"] },
+            { "label": "uncertain", "text": ["Did the branding end? Probably not. Stanton says it stayed, on the arm instead of the cheek, if the judge chose, and a study of 2021 also says it moved under the arm. Norton-Kyshe says the October ordinance did away with it. We have not yet read the full text of No. 12.", "烙印之刑是否廢除？大概未有。Stanton 稱仍予保留，改烙手臂，由法官酌情決定；2021 年一篇研究亦稱改烙臂下。Norton-Kyshe 則稱 10 月新例已廢除。第 12 號條例全文，本檔尚未讀到。"], "sources": ["stanton", "fraser", "norton"] },
             { "label": "documented", "text": ["Eitel, a missionary who became a Hong Kong official, was still angry in 1895. He wrote that the first ordinance made the Governor “the unconscious tool of Mandarin oppression”: men marked and sent back to China would be arrested there, tortured and executed.", "曾任傳教士、後為港府官員之歐德理，至 1895 年仍憤憤不平。他認為總督立此條例，是不自覺淪為清朝官吏壓迫之工具：帶印記者一經遣返，即遭拘捕、拷打、處決。"], "sources": ["eitel"] }
           ]
         },
@@ -215,6 +216,92 @@
             { "label": "documented", "text": ["By 1886 there were several lodges, and they fought each other. Stanton names the Man On, the Fuk I Hing and the Hoi Luk, in a quarrel over money squeezed from the coolie trade. He describes rivals, not branches of one command.", "至 1886 年，香港已有多個堂口，且互相爭鬥。Stanton 列出 Man On、Fuk I Hing、Hoi Luk 三名，起因是爭奪向苦力貿易勒索所得。他筆下是對手，並非同一總部之分支。"], "sources": ["stanton"] },
             { "label": "uncertain", "text": ["How many members? Norton-Kyshe repeats a belief that, in the later 1840s, three in four Chinese residents belonged. Stanton reports an estimate of a third of the men by 1900. Neither shows how it was counted.", "會眾有多少？Norton-Kyshe 轉述 1840 年代後期之說，稱華人居民四分之三入會；Stanton 則引述 1900 年前後之估計，約佔男性三分之一。兩者均未說明如何計算。"], "sources": ["norton", "stanton"] },
             { "label": "documented", "text": ["The law kept returning to the subject: a new ordinance in 1887, compulsory registration of societies in 1911, and in 1920 a declaration that triad societies are unlawful.", "法例其後屢次修訂：1887 年另立新例；1911 年規定社團必須註冊；1920 年宣布三合會為非法社團。"], "sources": ["stanton", "legco"] }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ranks",
+      "chapter": "hong-kong",
+      "checked": "2027-01-01",
+      "title": ["Hong Kong: the ranks and their numbers", "香港：三合會職級與數字"],
+      "original": "四八九・四二六・四九",
+      "originalLang": "zh-Hant",
+      "description": ["489, 426, 49: where the rank numbers of Hong Kong's triads first appear in the books we read, what they are said to mean, and how much of the ladder is left.", "489、426、49：三合會職級數字在本檔所讀書中最早見於何處？相傳有何含義？今日尚存多少？逐項標明來源。"],
+      "intro": ["Films made these numbers famous. This card follows them through books and papers from 1866 to 2017, and finds that the list has changed along the way.", "這些數字因電影而廣為人知。本卡循 1866 至 2017 年之書籍與論文逐一追溯，發現名單曾經改動。"],
+      "sources": {
+        "schlegel": ["https://archive.org/details/thiantihwuihungl00schl", "Gustave Schlegel, Thian Ti Hwui: The Hung-League, Batavia, 1866", "Gustave Schlegel，《Thian Ti Hwui》（天地會），巴達維亞，1866 年"],
+        "stanton": ["https://archive.org/details/triadsocietyorh00stangoog", "William Stanton, The Triad Society, Hong Kong, 1900", "William Stanton，《The Triad Society》，香港，1900 年"],
+        "yam": ["https://unafei.or.jp/publications/pdf/RS_No58/No58_07VE_Tat-wing3.pdf", "Peter Yam Tat-wing, Hong Kong Police, “Triads”, UNAFEI Resource Material Series No. 58", "香港警務處 Peter Yam Tat-wing，〈Triads〉，聯合國亞洲及遠東預防犯罪研修所（UNAFEI）《Resource Material Series》第 58 號"],
+        "kwok": ["https://lbms03.cityu.edu.hk/theses/c_ftt/phd-ss-15457829.pdf", "Sharon Ingrid Kwok, PhD thesis on triad structure, City University of Hong Kong, 2017", "郭綺雯博士論文〈香港黑社會：架構階層與犯罪合作的關係〉，香港城市大學，2017 年（英文）"],
+        "costa": ["https://doi.org/10.17666/329309/2017", "De Leon Petta Gomes da Costa, article on triads, Revista Brasileira de Ciências Sociais, 2017 (Portuguese)", "De Leon Petta Gomes da Costa 論三合會，《Revista Brasileira de Ciências Sociais》，2017 年（葡萄牙文）"],
+        "zhwiki": ["https://zh.wikipedia.org/wiki/%E4%B8%89%E5%90%88%E6%9C%83", "Chinese Wikipedia, “三合會”, for the explanations in circulation", "中文維基百科「三合會」條目，僅用以記錄坊間說法"],
+        "enwiki": ["https://en.wikipedia.org/wiki/Triad_(organised_crime)", "English Wikipedia, “Triad (organised crime)”, for the explanations in circulation", "英文維基百科「Triad (organised crime)」條目，僅用以記錄坊間說法"]
+      },
+      "sections": [
+        {
+          "id": "titles",
+          "title": ["Titles before numbers", "先有職稱，後見數字"],
+          "claims": [
+            { "label": "documented", "text": ["In 1866 Gustave Schlegel printed the officers of a lodge: a First Brother, <span lang=\"zh-Hant\">大哥</span>, two Second Brothers, <span lang=\"zh-Hant\">二哥</span>, a Master, <span lang=\"zh-Hant\">先生</span>, Vanguards, <span lang=\"zh-Hant\">先鋒</span>, a Red Staff, <span lang=\"zh-Hant\">紅棍</span>, and Grass Shoes, <span lang=\"zh-Hant\">草鞋</span>. We found no rank numbers in his book.", "1866 年，Gustave Schlegel 列出堂口職員：大哥、二哥（兩名）、先生、先鋒、紅棍、草鞋。書中未見職級數字。"], "sources": ["schlegel"] },
+            { "label": "documented", "text": ["The titles describe the work. The Red Staff kept the staff used to punish offenders. The Grass Shoes, also called Iron Planks, were sent out to carry reports, with their travel paid by the society.", "職稱即職務。「紅棍」掌管懲處犯規者所用之棍；「草鞋」又稱「鐵板」，奉派四出傳遞消息，旅費由會方支付。"], "sources": ["schlegel"] },
+            { "label": "documented", "text": ["On paper, the chiefs were elected. Schlegel's rules call for a public vote, and his election notice asks members to come forward if a chosen chief proves unworthy, so that another can be appointed.", "按書面規章，首領由選舉產生。Schlegel 所錄會規訂明公開推選；選舉告示並請會眾，如發現當選者不稱職，即可提出，另選他人。"], "sources": ["schlegel"] },
+            { "label": "documented", "text": ["By 1900 the White Fan had joined the list. William Stanton, writing in Hong Kong, says this officer was also called the instructor, <span lang=\"zh-Hant\">先生</span>: the same title as Schlegel's Master.", "至 1900 年，名單上已有「白扇」。William Stanton 在香港著書，稱此職又名「先生」，與 Schlegel 所記相同。"], "sources": ["stanton", "schlegel"] }
+          ]
+        },
+        {
+          "id": "numbers-1900",
+          "title": ["The numbers in 1900", "1900 年之數字"],
+          "claims": [
+            { "label": "documented", "text": ["The earliest rank numbers we have read are Stanton's. He gives 934 for the Great Elder Brother, 489 for the Incense Master, 415 for the White Fan, 943 for the Vanguard, 426 for the Red Club and 983 for the Grass Sandals.", "本檔所讀最早之職級數字，見於 Stanton 1900 年著作：大哥 934、香主 489、白扇 415、先鋒 943、紅棍 426、草鞋 983。"], "sources": ["stanton"] },
+            { "label": "documented", "text": ["Officers could go by the sum of the digits instead: 21 for 489, 10 for 415, 12 for 426. Chinese Wikipedia still lists “ten” and “twelve” as names for the White Paper Fan and the Red Pole.", "職員亦可改用各位數字之和：489 為 21，415 為 10，426 為 12。中文維基百科至今仍載白紙扇別稱「十底」、紅棍別稱「十二底」。"], "sources": ["stanton", "zhwiki"] },
+            { "label": "uncertain", "text": ["So the list moved. In 1900 the number 489 belonged to the Incense Master, not the top leader, and 438, 432 and 49 are not in Stanton's list. When and why it changed, we have not found out.", "可見名單曾變。1900 年，489 屬香主而非最高首領；438、432 與 49 均不在 Stanton 名單之內。何時改動、因何改動，本檔尚未查明。"], "sources": ["stanton", "yam"] }
+          ]
+        },
+        {
+          "id": "ladder",
+          "title": ["The ladder as the police drew it", "警方筆下之職級"],
+          "claims": [
+            { "label": "documented", "text": ["489, the leader: Mountain Master, <span lang=\"zh-Hant\">山主</span>, or Dragon Head. This and the next six entries follow a paper by a Hong Kong police assistant commissioner for a United Nations training institute, with crime figures up to 1999. It calls this the traditional structure.", "489，首領：稱「山主」，英文又作 Dragon Head（龍頭）。此條及以下六條，皆據香港警務處一名助理處長為聯合國研修機構所撰論文，文中罪案數字至 1999 年。論文稱之為傳統架構。"], "sources": ["yam"] },
+            { "label": "documented", "text": ["438, three posts: the Deputy Leader, <span lang=\"zh-Hant\">副山主</span>, the Incense Master, <span lang=\"zh-Hant\">香主</span>, and the Vanguard, <span lang=\"zh-Hant\">先鋒</span>. The last two are ceremonial. In smaller societies one person held all three.", "438，共三職：副山主、香主、先鋒；後兩者為儀式職務。規模較小之會，三職由一人兼任。"], "sources": ["yam"] },
+            { "label": "documented", "text": ["415, the White Paper Fan, <span lang=\"zh-Hant\">白紙扇</span>: adviser on organisation, administration and money.", "415，白紙扇：就組織、行政與財務提供意見。"], "sources": ["yam"] },
+            { "label": "documented", "text": ["426, the Red Pole: head of the fighting section, also responsible for membership. The police paper writes <span lang=\"zh-Hant\">洪棍</span>, with the Hung of Hung Mun. Schlegel wrote <span lang=\"zh-Hant\">紅棍</span>, red staff.", "426，紅棍：主管武鬥，兼管會員事務。警方論文寫作「洪棍」，取洪門之「洪」；Schlegel 則寫作「紅棍」。"], "sources": ["yam", "schlegel"] },
+            { "label": "documented", "text": ["432, the Straw Sandal, <span lang=\"zh-Hant\">草鞋</span>: liaison officer and chief messenger.", "432，草鞋：負責聯絡，兼任主要信使。"], "sources": ["yam"] },
+            { "label": "documented", "text": ["49, the ordinary member, <span lang=\"zh-Hant\">四九</span>: usually under the wing of a junior officer.", "49，普通會員，即「四九」：通常依附一名較低級職員。"], "sources": ["yam", "kwok"] },
+            { "label": "documented", "text": ["No number, the Blue Lantern, <span lang=\"zh-Hant\">藍燈籠</span>: someone who has pledged loyalty but has not been through the ritual. Kwok's thesis notes that it is not a formal rank, and that W. P. Morgan's book of 1960 does not mention it.", "無數字者為「藍燈籠」：已表效忠而未經儀式之人。郭綺雯論文指出，此非正式職級，W. P. Morgan 1960 年專著亦未提及。"], "sources": ["yam", "kwok"] }
+          ]
+        },
+        {
+          "id": "meaning",
+          "title": ["What are the numbers said to mean?", "數字有何含義？"],
+          "claims": [
+            { "label": "oral", "text": ["489 is said to stand for Hung itself. Its digits add up to 21, and the character <span lang=\"zh-Hant\">洪</span> breaks up into 3, 8 and 21. Stanton prints both sums in 1900, but does not connect them.", "相傳 489 代表「洪」字：三數相加為 21，而「洪」字拆開即「三八廿一」。Stanton 於 1900 年兩者皆有記載，但未言彼此相關。"], "sources": ["zhwiki", "stanton"] },
+            { "label": "oral", "text": ["426 is said to point to the 108 heroes of the novel Water Margin: 4 × 26 + 4 = 108.", "相傳 426 暗指《水滸傳》一百零八好漢：4 × 26 + 4 = 108。"], "sources": ["zhwiki"] },
+            { "label": "oral", "text": ["415 is said to point to the 64 hexagrams of the I Ching: 4 × 15 + 4 = 64.", "相傳 415 暗指《易經》六十四卦：4 × 15 + 4 = 64。"], "sources": ["zhwiki"] },
+            { "label": "oral", "text": ["432 is said to point to the 128 monks of the Shaolin legend: 4 × 32 = 128. The <a href=\"/hung-mun\">Hung Mun card</a> tests that legend.", "相傳 432 暗指少林傳說中一百二十八名武僧：4 × 32 = 128。該傳說之考證，見<a href=\"/hung-mun\">洪門起源卡</a>。"], "sources": ["zhwiki"] },
+            { "label": "oral", "text": ["49 is said to stand for the 36 oaths: 4 × 9 = 36.", "相傳 49 代表三十六誓：4 × 9 = 36。"], "sources": ["zhwiki"] },
+            { "label": "uncertain", "text": ["The sums do not follow one rule. Two of them add an extra 4 and two do not. That looks like meaning fitted to numbers already in use. This is our reading, and no source we have read proves it.", "上述算法並不一致：兩式額外加 4，兩式則否，似是先有數字，後附含義。此為本檔推斷，所讀資料未能證實。"], "sources": ["zhwiki"] },
+            { "label": "documented", "text": ["36, 72 and 108 did matter to the society. In 1900 they stood for heaven, earth and association, and also for new members, lower officers and higher officers. Stanton traced them to 36 gods of heaven and 72 baneful influences of earth, and does not mention the novel there.", "36、72、108 於會中確有意義。1900 年所記，三數分別代表天、地、會，又指新丁、下級職員、上級職員。Stanton 認為源自三十六天神與七十二地煞，該處並未提及《水滸傳》。"], "sources": ["stanton"] },
+            { "label": "uncertain", "text": ["It is often said that the whole system comes from the I Ching. We found this in modern summaries, and not in Schlegel's or Stanton's account of the officers.", "常言整套數字源自《易經》。此說見於近人概述，而 Schlegel 與 Stanton 述及職員之處均未見。"], "sources": ["enwiki", "stanton", "schlegel"] }
+          ]
+        },
+        {
+          "id": "left",
+          "title": ["How much of it is left?", "今日尚存多少？"],
+          "claims": [
+            { "label": "documented", "text": ["Around 2000 the police described a flatter shape: a chairman, <span lang=\"zh-Hant\">坐館</span>, and a treasurer, <span lang=\"zh-Hant\">揸數</span>, often elected for two years. The paper calls both posts honorary, “without actual power”, and describes loose gangs that run their own affairs.", "2000 年前後，警方所述架構已趨扁平：設坐館與揸數，多由選舉產生，任期通常兩年。論文稱兩職屬榮譽性質，並無實權；各幫鬆散，各自為政。"], "sources": ["yam"] },
+            { "label": "documented", "text": ["489 became rare. Two senior members told Kwok that the 14K had only ever had one: its founder, General Kot, who died in 1953. After him no one held all the branches together.", "489 漸成罕有。兩名資深成員向郭綺雯表示，14K 歷來只有一位 489，即創辦人葛肇煌將軍。葛氏 1953 年去世後，再無人能統領各支。"], "sources": ["kwok"] },
+            { "label": "documented", "text": ["The middle three lasted longer. Kwok's thesis of 2017, built on interviews with 28 triad members and two associates, says 426, 415 and 432 still exist.", "中層三職較能持久。郭綺雯 2017 年論文訪問二十八名三合會成員及兩名相關人士，指 426、415、432 仍然存在。"], "sources": ["kwok"] },
+            { "label": "documented", "text": ["The line at the bottom blurred. Kwok writes that initiation is now seldom held, and members of one society told her that since about 2000 a 49 and a Blue Lantern have been treated alike.", "底層界線漸趨模糊。郭綺雯指入會儀式今已少見；某社團成員向她表示，約自 2000 年起，四九與藍燈籠已無分別。"], "sources": ["kwok"] },
+            { "label": "uncertain", "text": ["Are the rituals gone, or only rare? A study of 2017 heard both answers: police officers said they had ended, while academics and triad members said they had become rare and short.", "儀式已經消失，抑或只是罕見？2017 年一項研究兩種答案皆有所聞：警務人員稱已不復存在，學者與三合會成員則稱只是變得稀少而簡短。"], "sources": ["costa"] }
+          ]
+        },
+        {
+          "id": "screen",
+          "title": ["The title films love", "電影最愛之名號"],
+          "claims": [
+            { "label": "oral", "text": ["The Double Flower Red Pole, <span lang=\"zh-Hant\">雙花紅棍</span>, is said to be the best fighter among the 426s. It is not in the police paper's list of ranks.", "「雙花紅棍」，相傳為眾四二六之中最能打者。警方論文所列職級，並無此名。"], "sources": ["zhwiki", "yam"] },
+            { "label": "uncertain", "text": ["Flowers do appear in 1866: Schlegel lists minor officials “who wear flowers in their hair”, <span lang=\"zh-Hant\">頭上有花者</span>. We have found nothing that links them to the later title.", "1866 年確有「花」之記載：Schlegel 列出一類低級職員，稱「頭上有花者」。此與後來「雙花」之名有無關係，本檔未見證據。"], "sources": ["schlegel"] }
           ]
         }
       ]

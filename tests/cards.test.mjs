@@ -93,6 +93,20 @@ test('the names card: open questions stay open, and the law is quoted from its t
   assert.ok(only(/older than British Hong Kong/).sources.includes('milne'));
 });
 
+test('the ranks card: the 1900 numbers stay as printed, and the meanings are never documented as fact', () => {
+  const card = data.cards.find((c) => c.slug === 'ranks');
+  const claims = card.sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  const printed = only(/earliest rank numbers we have read/);
+  for (const text of printed.text) for (const n of [934, 489, 415, 943, 426, 983]) assert.ok(text.includes(String(n)), `${n} in ${text}`);
+  assert.deepEqual(printed.sources, ['stanton']);
+  for (const re of [/stand for Hung itself/, /108 heroes/, /64 hexagrams/, /128 monks/, /36 oaths/]) assert.equal(only(re).label, 'oral', String(re));
+  for (const re of [/So the list moved/, /do not follow one rule/, /comes from the I Ching/, /rituals gone/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const c of claims) if (c.sources.every((s) => s.endsWith('wiki'))) assert.notEqual(c.label, 'documented', c.text[0]);
+  const ladder = card.sections.find((s) => s.id === 'ladder').claims.map((c) => c.text[0].match(/^\d+|^No number/)[0]);
+  assert.deepEqual(ladder, ['489', '438', '415', '426', '432', '49', 'No number']);
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
   for (const { slug } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;
