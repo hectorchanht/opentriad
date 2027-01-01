@@ -15,6 +15,11 @@ const index = read('index.html');
 const allow = JSON.parse(read('_routes.json')).exclude;
 const copy = () => structuredClone(data);
 const table = (html) => new Function(html.match(/var I18N = [\s\S]*?\n};/)[0] + ' return I18N;')();
+// A film backs only 'fiction', and Wikipedia alone is never 'documented'.
+const filmsProveNothing = (claims) => {
+  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
+  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+};
 
 test('the committed pages are what cards.json builds', () => {
   for (const [p, text] of Object.entries(build(data, index))) assert.ok(read(p) === text, `${p} is stale: run node scripts/build.mjs`);
@@ -223,8 +228,7 @@ test('the Balkans card: the song is not the record, no lineage is claimed, and n
   for (const re of [/said to have a code/, /Lek said so/]) assert.equal(only(re).label, 'oral', String(re));
   // the section on the trials rests on court reports and Amnesty, never on Wikipedia or the series
   for (const c of card.sections.find((s) => s.id === 'court').claims) for (const s of c.sources) assert.match(s, /^(rfe|voa|tportal|kurir|amnesty)/, `${s}: ${c.text[0]}`);
-  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
-  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+  filmsProveNothing(claims);
   // the acquittal is stated in both languages
   const gang = only(/trial of its own/);
   assert.match(gang.text[0], /One man was acquitted/);
@@ -246,8 +250,7 @@ test('the Mexico and Colombia card: the ballad is not the record, the countries 
   for (const re of [/leaps the fence/, /hanged and left unburied/]) assert.equal(only(re).label, 'legend', String(re));
   // the two sections on the killings rest on courts, press-freedom reporting and the Truth Commission, never on a song, Wikipedia or a series
   for (const c of [...section('mexico'), ...section('colombia')]) for (const s of c.sources) assert.match(s, /^(dof|scjn|cpj|cpj26|cev|rochela|csj16|csj23|tiempo|blu)$/, `${s}: ${c.text[0]}`);
-  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
-  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+  filmsProveNothing(claims);
   // two countries, two histories: neither section tells the other's story
   for (const c of section('mexico')) assert.doesNotMatch(c.text.join(' '), /Colombia|哥倫比亞/, c.text[0]);
   for (const c of section('colombia')) assert.doesNotMatch(c.text.join(' '), /Mexic|墨西哥/, c.text[0]);
@@ -293,9 +296,7 @@ test('the Philippines card: the film is not the file, the dead are named, the ac
   for (const re of [/Robin Hood of Tondo/, /amulet kept him from harm/]) assert.equal(only(re).label, 'legend', String(re));
   // what prisoners said about the police and about their own peace is their account
   for (const re of [/used the mark against them/, /life grew calmer/]) assert.equal(only(re).label, 'oral', String(re));
-  // a film proves nothing: its source backs only 'fiction', and Wikipedia alone is never 'documented'
-  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
-  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+  filmsProveNothing(claims);
   // the riots rest on judgments; the killing by police on courts, the UN and rights reporting
   for (const c of section('bilibid')) for (const s of c.sources) assert.match(s, /^sc(65|80)$/, `${s}: ${c.text[0]}`);
   for (const c of section('kian')) for (const s of c.sources) assert.match(s, /^(kian|hrw|un20|icc)$/, `${s}: ${c.text[0]}`);
