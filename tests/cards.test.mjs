@@ -389,6 +389,28 @@ test('the Guan Yu card: the police date rests on the police magazine, the shoe s
   assert.doesNotMatch(claims.flatMap((c) => c.text).join(' '), /cockerel|chop off|blood|steelyard|tea ?cup|hand ?sign|雞血|歃血|茶陣|手勢|木立斗世|川大|問：|答：/i);
 });
 
+test('the vocabulary card: the knife phrase is older than the novel, no case is claimed, and the red shoes keep every meaning', () => {
+  const card = data.cards.find((c) => c.slug === 'words');
+  const by = Object.fromEntries(card.sections.map((s) => [s.id, s.claims]));
+  const find = (id, re) => by[id].find((c) => re.test(c.text[0])) ?? assert.fail(`${id}: ${re}`);
+  // the novel is fiction; the essay and the newspaper before it are the record
+  assert.equal(find('knife', /Jin Yong/).label, 'fiction');
+  for (const [re, year] of [[/Cui Jian/, '1871'], [/Chuzhou/, '1902']]) {
+    const c = find('knife', re);
+    assert.equal(c.label, 'documented');
+    for (const t of c.text) assert.ok(t.includes(year), t);
+  }
+  const done = find('knife', /^Was it ever done/);
+  assert.equal(done.label, 'uncertain');
+  assert.match(done.text[1], /確鑿個案則尚未找到/);
+  // the statue is a tale, the 1982 story is a story, and the order of the meanings stays open
+  assert.deepEqual(by.shoes.map((c) => c.label), ['oral', 'documented', 'fiction', 'fiction', 'uncertain']);
+  assert.equal(find('hall', /sound the same/).label, 'uncertain');
+  filmsProveNothing(by.shoes.concat(by.talk));
+  // words only: where a blade goes, who was tried, and which living society it was are not on the card
+  assert.doesNotMatch(JSON.stringify(card), /thigh|calf|abdomen|stab|大腿|小腿|小腹|腿上|和勝和|新義安|和安樂|聯英社|14K|Sun Yee On|Wo Shing Wo/i);
+});
+
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
 
