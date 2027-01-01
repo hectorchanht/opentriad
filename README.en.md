@@ -16,3 +16,4 @@ Static site. It uses anonymous analytics (PostHog, no cookies) and respects the 
 - A new card: add it to `cards.json` with its `chapter`, and set `card` on its queue entry if it has one; draw a 1200×630 `og-<slug>.png`; list the page in `dawn-chrome.json`; then run `node scripts/build.mjs`, `node scripts/dawn-chrome.mjs sync` and the shared `dawn-publish.mjs sync .`.
 - Every claim wears one label and has at least one source. History and culture only: never how to join or do anything.
 - Tests: `node --test tests/*.test.mjs`. A push to `main` deploys.
+- After a deploy: `node scripts/check-live.mjs` compares every live page and link image with your checkout, and exits 1 on a difference.
