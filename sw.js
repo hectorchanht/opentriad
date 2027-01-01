@@ -8,6 +8,7 @@ self.DAWN_OFFLINE = [
   "/britain",
   "/canada",
   "/cards.json",
+  "/commission-trial",
   "/favicon-32.png",
   "/favicon.ico",
   "/favicon.svg",
