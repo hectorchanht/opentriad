@@ -157,6 +157,25 @@ test('the Australia card: lawful societies are kept apart from gangs, and disput
   assert.equal(data.queue.find((q) => q.name[0].startsWith('Australia')).card, 'australia');
 });
 
+test('the Britain card: a verdict is not a memoir, and the legend is not the record', () => {
+  const card = data.cards.find((c) => c.slug === 'britain');
+  const claims = card.sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/Were they organised crime/, /peer and a London racketeer/, /10 years in some accounts/, /Who killed Richard Hart/, /war between the two firms/, /no source that gives/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/kind to their mother/).label, 'legend');
+  assert.equal(only(/wrote in a memoir/).label, 'oral');
+  // the acquittal is stated in both languages, and rests on the archive
+  const mitchell = only(/Frank Mitchell escaped/);
+  assert.match(mitchell.text[0], /found not guilty/);
+  assert.match(mitchell.text[1], /獲判無罪/);
+  assert.ok(mitchell.sources.includes('tna-mitchell'));
+  // the section on the trial rests on the judgment or the verdict report, never on films, memoirs or Wikipedia
+  for (const c of card.sections.find((s) => s.id === 'firm').claims) for (const s of c.sources) assert.ok(['appeal', 'bbc69', 'costs72'].includes(s), `${s}: ${c.text[0]}`);
+  for (const c of claims) if (c.sources.some((s) => /^film/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
+  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('Britain')).card, 'britain');
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
   for (const { slug } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;

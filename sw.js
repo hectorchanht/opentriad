@@ -2,6 +2,7 @@
 self.DAWN_OFFLINE = [
   "/apple-touch-icon.png",
   "/australia",
+  "/britain",
   "/cards.json",
   "/favicon-32.png",
   "/favicon.ico",
