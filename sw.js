@@ -24,6 +24,7 @@ self.DAWN_OFFLINE = [
   "/ranks",
   "/russia",
   "/site.webmanifest",
+  "/societies",
   "/vietnam",
   "/words",
   "https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js",

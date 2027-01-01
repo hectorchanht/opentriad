@@ -411,6 +411,23 @@ test('the vocabulary card: the knife phrase is older than the novel, no case is 
   assert.doesNotMatch(JSON.stringify(card), /thigh|calf|abdomen|stab|大腿|小腿|小腹|腿上|和勝和|新義安|和安樂|聯英社|14K|Sun Yee On|Wo Shing Wo/i);
 });
 
+test('the societies card: every disputed year stays open, a head count is never a fact, and nobody living or ritual is on it', () => {
+  const card = data.cards.find((c) => c.slug === 'societies'), all = card.sections.flatMap((s) => s.claims);
+  const label = (re) => { const hit = all.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0].label; };
+  // the strike of 1884 is on record; the society born in it is a story
+  assert.equal(label(/^The popular story begins with a strike/), 'oral');
+  assert.equal(label(/^The strike itself is history/), 'documented');
+  for (const re of [/^The list is not proof/, /^The birth of a society/, /^And 1886/, /^The usual dates are a split/, /^When did the Yee On lose/, /^The founding year moves/, /^Is gold the answer/, /^Some figures do not survive/, /^For a single society/]) assert.equal(label(re), 'uncertain', String(re));
+  // the years in the 1959 list keep their own societies, in both languages
+  const list = all.find((c) => c.sources.includes('wkyp') && /1910/.test(c.text[0])).text;
+  assert.match(list[0], /1886 for the Man On Tong.*1908 for the Wo Hop To.*1910 for the Luen On/);
+  assert.match(list[1], /萬安堂 1886 年，和合圖 1908 年，聯安 1910 年/);
+  filmsProveNothing(all);
+  // no alleged leader except the general who died in 1953, and no lodge verse
+  const shown = [card.intro, card.description, ...all.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /向前|向華|Heung|潘林|Pan Lin|葛志|Kot Chi|珠江水|白雲香|龍飛鳳舞/);
+});
+
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
 
