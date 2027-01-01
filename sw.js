@@ -11,6 +11,7 @@ self.DAWN_OFFLINE = [
   "/icon-512.png",
   "/",
   "/korea",
+  "/ranks",
   "/site.webmanifest",
   "https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js",
   "https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline.js"
