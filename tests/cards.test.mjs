@@ -516,16 +516,36 @@ test('the America card: the sworn count, the police record and the legend stay a
   for (const name of ['LePore', 'Monaco', 'Russo', 'Siragusa']) for (const t of only(/^So how many died/).text) assert.ok(t.includes(name), `${name} in ${t}`);
 });
 
+test('the Godfather card: the sworn word meant a sponsor, the Corleones stay fiction, open questions stay open, and nobody living is accused', () => {
+  const { card, claims, only } = open('godfather');
+  filmsProveNothing(claims);
+  assert.equal(only(/^Don Vito Corleone/).label, 'fiction');
+  // both sworn meanings rest on the transcript alone, and neither is "boss"
+  for (const [re, en, zh] of [[/^On 27 September 1963/, /baptize somebody’s baby/, /施洗/], [/^Four days later/, /for a sponsor/, /擔保人/]]) {
+    const c = only(re);
+    assert.deepEqual([c.label, c.sources], ['documented', ['hearings']]);
+    assert.match(c.text[0], en);
+    assert.match(c.text[1], zh);
+  }
+  // no search proves a word was never said, and no one measured what the film changed
+  for (const re of [/^Did anyone in the Mafia/, /^Balzac came close/, /^How much was cut/, /^It is often said/, /^So did the film change/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/^Lynda Milito remembered/).label, 'oral');
+  assert.deepEqual(only(/The movie was telling them how/).sources, ['waterfront']);
+  // people who may be living and are tied to a crime in the sources stay off the page, and so does the rite
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Gravano|Doto|Adonis|Fiumara|Casella|Giuliani|needle|burning/);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
-  assert.match(last()[0], / and the America chapter has 1\. The rest/);
-  assert.match(last()[1], /，美國章現有 1 張；/);
+  assert.match(last()[0], / and the America chapter has 2\. The rest/);
+  assert.match(last()[1], /，美國章現有 2 張；/);
   d.chapters.atlantis = ['Atlantis', '亞特蘭蒂斯'];
   assert.doesNotMatch(last()[0], /Atlantis/);
   d.cards.push({ ...one, slug: 'atlantis', chapter: 'atlantis' });
-  assert.match(last()[0], /, the America chapter has 1 and the Atlantis chapter has 1\. The rest/);
-  assert.match(last()[1], /，美國章現有 1 張，亞特蘭蒂斯章現有 1 張；/);
+  assert.match(last()[0], /, the America chapter has 2 and the Atlantis chapter has 1\. The rest/);
+  assert.match(last()[1], /，美國章現有 2 張，亞特蘭蒂斯章現有 1 張；/);
 });
 
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',

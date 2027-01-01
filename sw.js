@@ -11,6 +11,7 @@ self.DAWN_OFFLINE = [
   "/favicon-32.png",
   "/favicon.ico",
   "/favicon.svg",
+  "/godfather",
   "/guan-yu",
   "/hong-kong-names",
   "/hung-mun",
