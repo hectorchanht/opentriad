@@ -238,6 +238,32 @@ test('the Balkans card: the song is not the record, no lineage is claimed, and n
   assert.equal(data.queue.find((q) => q.name[0].startsWith('The Balkans')).card, 'balkans');
 });
 
+test('the Mexico and Colombia card: the ballad is not the record, the countries stay apart, the victims are named and the accused are not', () => {
+  const card = data.cards.find((c) => c.slug === 'mexico-colombia');
+  const claims = card.sections.flatMap((s) => s.claims), section = (id) => card.sections.find((s) => s.id === id).claims;
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/first called drug traffickers a cartel/, /cartel in Chinese/, /first ballad about the drug trade/, /^Did he live/, /else was behind the bomb/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const re of [/leaps the fence/, /hanged and left unburied/]) assert.equal(only(re).label, 'legend', String(re));
+  // the two sections on the killings rest on courts, press-freedom reporting and the Truth Commission, never on a song, Wikipedia or a series
+  for (const c of [...section('mexico'), ...section('colombia')]) for (const s of c.sources) assert.match(s, /^(dof|scjn|cpj|cpj26|cev|rochela|csj16|csj23|tiempo|blu)$/, `${s}: ${c.text[0]}`);
+  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
+  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+  // two countries, two histories: neither section tells the other's story
+  for (const c of section('mexico')) assert.doesNotMatch(c.text.join(' '), /Colombia|哥倫比亞/, c.text[0]);
+  for (const c of section('colombia')) assert.doesNotMatch(c.text.join(' '), /Mexic|墨西哥/, c.text[0]);
+  // the dead and the missing are named in both languages
+  for (const name of ['Nitza Paola Alvarado Espinoza', 'José Ángel Alvarado Herrera', 'Rocío Irene Alvarado Reyes', 'Javier Valdez Cárdenas', 'Mariela Morales Caro', 'Pablo Antonio Beltrán Palomino', 'Julio César Peñaloza', 'Santiago Cuervo']) {
+    assert.ok(claims.some((c) => c.text.every((t) => t.includes(name))), name);
+  }
+  // people accused or convicted, and officers a judgment lists, stay unnamed in the text and in the source names
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Santofimio|Maza|López Serrano|Mini Lic|Picos|Muñoz|Quica|Alzate|Gallardo|Caro Quintero|Lehder|Ochoa|Guzmán|Yanine/);
+  // the toll is the whole war's, and the page says so
+  for (const t of only(/Truth Commission reported in 2022/).text) for (const n of ['450,664', '800,000']) assert.ok(t.includes(n), `${n} in ${t}`);
+  assert.match(only(/Truth Commission reported in 2022/).text[0], /not of the drug trade alone/);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('Mexico and Colombia')).card, 'mexico-colombia');
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
   for (const { slug, sources } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;
