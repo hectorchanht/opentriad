@@ -6,7 +6,7 @@ OpenTriad — 打開有組織罪案的封閉世界：一個保存檔案庫，兼
 
 線上版：https://opentriad.dawnstudio.app/
 
-檔案庫已開。香港章以[洪門起源](https://opentriad.dawnstudio.app/hung-mun)開篇，傳說與檔案並列；續有[三合會之名與來港之路](https://opentriad.dawnstudio.app/hong-kong-names)、[三合會職級與數字](https://opentriad.dawnstudio.app/ranks)，以及[洪門三十六誓](https://opentriad.dawnstudio.app/oaths)。[韓國：組織暴力輩](https://opentriad.dawnstudio.app/korea)與[越南：平川部隊](https://opentriad.dawnstudio.app/vietnam)出自待發掘清單。香港章餘下卡片及其餘創始章節已有草稿，尚未發表。
+檔案庫已開。香港章以[洪門起源](https://opentriad.dawnstudio.app/hung-mun)開篇，傳說與檔案並列；續有[三合會之名與來港之路](https://opentriad.dawnstudio.app/hong-kong-names)、[三合會職級與數字](https://opentriad.dawnstudio.app/ranks)，以及[洪門三十六誓](https://opentriad.dawnstudio.app/oaths)。[韓國：組織暴力輩](https://opentriad.dawnstudio.app/korea)、[越南：平川部隊](https://opentriad.dawnstudio.app/vietnam)與[澳洲：華人會社與本地黑幫](https://opentriad.dawnstudio.app/australia)出自待發掘清單。香港章餘下卡片及其餘創始章節已有草稿，尚未發表。
 
 靜態網站。使用匿名分析（PostHog，不設 cookie），尊重瀏覽器之 Do Not Track 設定。
 

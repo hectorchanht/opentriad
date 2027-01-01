@@ -139,6 +139,24 @@ test('the oaths card: each version keeps its own numbers, and it never turns int
   }
 });
 
+test('the Australia card: lawful societies are kept apart from gangs, and disputed points stay open', () => {
+  const card = data.cards.find((c) => c.slug === 'australia');
+  const claims = card.sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/How many belonged/, /Did that happen/, /Loong was a real person/, /1911 or 1912\?/, /What was it about/, /Was this normal/, /108 strokes/, /How many triads/, /How large was it/, /no source that gives any of them/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const re of [/Taiping commander/, /Loong’s lost book/]) assert.equal(only(re).label, 'legend', String(re));
+  assert.equal(only(/larking/).label, 'oral');
+  const lawful = only(/lawful community body/);
+  assert.match(lawful.text[1], /合法社區團體/);
+  // no gang is named in the sections on the societies, and no society is called a gang
+  for (const id of ['goldfields', 'legends', 'masonic']) for (const c of card.sections.find((s) => s.id === id).claims) assert.doesNotMatch(c.text.join(' '), /\bgangs?\b|\btriads?\b|黑幫|三合會|5T/i, c.text[0]);
+  for (const c of card.sections.find((s) => s.id === 'local').claims) assert.doesNotMatch(c.text.join(' '), /Yee Hing|Masonic|義興/, c.text[0]);
+  const count = only(/How many belonged/);
+  for (const text of count.text) for (const n of ['3,000', '4,707', '8,223']) assert.ok(text.includes(n), `${n} in ${text}`);
+  for (const c of claims) if (c.sources.every((s) => s === 'razor-tv')) assert.equal(c.label, 'fiction', c.text[0]);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('Australia')).card, 'australia');
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
   for (const { slug } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;
