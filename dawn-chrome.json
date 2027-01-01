@@ -26,6 +26,7 @@
     ]
   },
   "pages": [
-    "index.html"
+    "index.html",
+    "korea.html"
   ]
 }

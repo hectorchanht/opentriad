@@ -45,7 +45,8 @@ function localPaths(doc) {
     .filter((v) => /^(\/(?!\/)|https?:)/.test(v)).map((v) => new URL(v, ORIGIN))
     .filter((u) => u.origin === ORIGIN).map((u) => u.pathname);
 }
-const fileOf = (p) => ({ '/': 'index.html', '/404': '404.html' })[p] ?? p.slice(1);
+// Pages serves /korea from korea.html.
+const fileOf = (p) => (p === '/' ? 'index.html' : path.extname(p) ? p.slice(1) : `${p.slice(1)}.html`);
 
 test('every site file the pages and the manifest ask for exists and is on the allowlist', () => {
   const asked = new Set([...localPaths(html), ...localPaths(notFound), ...manifest.icons.map((i) => i.src), manifest.start_url]);

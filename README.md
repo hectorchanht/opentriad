@@ -6,4 +6,13 @@ OpenTriad — 打開有組織罪案的封閉世界：一個保存檔案庫，兼
 
 線上版：https://opentriad.dawnstudio.app/
 
-已初始化的 landing page：項目創立中，首個版本準備中。單一靜態頁面，無 tracker。
+檔案庫已開：首張卡片為[韓國：組織暴力輩](https://opentriad.dawnstudio.app/korea)，出自待發掘清單。香港旗艦章及其餘創始章節已有草稿，尚未發表。
+
+靜態網站。使用匿名分析（PostHog，不設 cookie），尊重瀏覽器之 Do Not Track 設定。
+
+## 開發
+
+- 卡片、來源、標籤與待發掘清單，均只寫在 `cards.json`；頁面上所有數目由它計算。
+- 新增卡片：在 `cards.json` 加入卡片，並於清單該項填上 `card`；為它製作 1200×630 之 `og-<slug>.png`；把頁面加入 `dawn-chrome.json`；然後執行 `node scripts/build.mjs`、`node scripts/dawn-chrome.mjs sync` 及共用工具 `dawn-publish.mjs sync .`。
+- 每項陳述須附一個標籤及至少一個來源。只記歷史與文化，不寫入會或行事方法。
+- 測試：`node --test tests/*.test.mjs`。推送至 `main` 即部署。

@@ -1,0 +1,74 @@
+{
+  "labels": {
+    "documented": { "name": ["Documented", "文獻"], "means": ["Research, law, court records or reliable reporting say this.", "有學術研究、法例、法院紀錄或可靠報道支持。"] },
+    "oral": { "name": ["Oral tradition", "口述"], "means": ["People tell it this way. We know of no firm written record.", "民間如此相傳，未見確實文字紀錄。"] },
+    "legend": { "name": ["Legend", "傳說"], "means": ["A story a group or a nation tells about itself. History does not bear it out as told.", "群體或社會自述之故事，史料不足以照單全收。"] },
+    "fiction": { "name": ["Screen and comics", "影視虛構"], "means": ["Film, television or comics. Not a record of events.", "電影、電視或漫畫創作，並非史實紀錄。"] },
+    "uncertain": { "name": ["Uncertain", "存疑"], "means": ["The evidence is thin or missing, and we say so.", "證據薄弱或未見，如實標明。"] }
+  },
+  "queue": [
+    { "name": ["Korea: jopok", "韓國：조직폭력배（組織暴力輩）"], "card": "korea" },
+    { "name": ["Vietnam: Bình Xuyên", "越南：平川部隊（Bình Xuyên）"] },
+    { "name": ["Australia: Chinese societies and local gangs", "澳洲：華人幫會與本地黑幫"] },
+    { "name": ["Britain: the Krays and the London firms", "英國：Kray 兄弟與倫敦 firm"] },
+    { "name": ["Canada: Chinese societies", "加拿大：華人幫會"] },
+    { "name": ["Russia: vory v zakone", "俄羅斯：律賊（vory v zakone）"] },
+    { "name": ["The Balkans", "巴爾幹"] },
+    { "name": ["Mexico and Colombia: the cartels", "墨西哥與哥倫比亞：販毒集團"] },
+    { "name": ["India: the Mumbai underworld", "印度：孟買黑社會"] },
+    { "name": ["The Philippines: local gangs", "菲律賓：本地幫派"] },
+    { "name": ["Brazil: PCC", "巴西：PCC（首都第一司令部）"] }
+  ],
+  "cards": [
+    {
+      "slug": "korea",
+      "checked": "2027-01-01",
+      "title": ["Korea: jopok", "韓國：組織暴力輩"],
+      "original": "조직폭력배",
+      "description": ["A word for heaven's musician became a word for a gangster. The Korean underworld, with history, legend and film labelled apart.", "天界樂神之名，如何變成流氓之稱？韓國江湖一頁，史實、傳說、電影分開標明。"],
+      "intro": ["One of the Korean words for a gangster began as the name of a heavenly musician. This card follows the word, the men and the films, and counts what it cost.", "韓文有一個稱呼流氓之詞，原是天界樂神之名。本卡由此詞入手，看人物，看電影，亦看代價。"],
+      "sources": {
+        "nikl": ["https://www.korean.go.kr/nkview/nknews/199907/12_2.htm", "Jo Hang-beom, National Institute of Korean Language newsletter, July 1999 (Korean)", "趙恒範，韓國國立國語院通訊，1999 年 7 月（韓文）"],
+        "aks": ["https://encykorea.aks.ac.kr/Article/E0001975", "Encyclopedia of Korean Culture, “Geondal” (Korean)", "《韓國民族文化大百科》「건달」條（韓文）"],
+        "jopok": ["https://ko.wikipedia.org/wiki/폭력_조직", "Korean Wikipedia, “Violent organisation”, with the court rulings it cites (Korean)", "韓文維基百科「폭력 조직」條及所引判例（韓文）"],
+        "mobrand": ["https://doi.org/10.1017/S0026749X14000560", "Erik Mobrand, “The Street Leaders of Seoul”, Modern Asian Studies 50 (2016), abstract", "Erik Mobrand，〈The Street Leaders of Seoul〉，《Modern Asian Studies》第 50 卷（2016），摘要"],
+        "kh-politics": ["https://www.koreaherald.com/article/10971413", "The Korea Herald, “Whatever happened to Korea's political gangsters?”", "《The Korea Herald》〈Whatever happened to Korea's political gangsters?〉"],
+        "kh-film": ["https://www.koreaherald.com/view.php?ud=20240808050782", "The Korea Herald, “‘Jopok’ through the lens of three iconic K-films”, 2024", "《The Korea Herald》〈‘Jopok’ through the lens of three iconic K-films〉，2024 年"],
+        "khan": ["https://weekly.khan.co.kr/article/201003101623181", "Weekly Kyunghyang, March 2010, quoting the 1961 judgment (Korean)", "《週刊京鄉》2010 年 3 月，引 1961 年判詞（韓文）"],
+        "act": ["https://ko.wikisource.org/wiki/폭력행위_등_처벌에_관한_법률", "Punishment of Violences Act, text with amendments to 2016 (Korean)", "《暴力行為等處罰法》，條文載至 2016 年修訂（韓文）"],
+        "war": ["https://ko.wikipedia.org/wiki/범죄와의_전쟁", "Korean Wikipedia, “War on crime” (Korean)", "韓文維基百科「범죄와의 전쟁」條（韓文）"]
+      },
+      "sections": [
+        { "id": "words", "title": ["The words", "詞源"], "claims": [
+          { "label": "documented", "text": ["<span lang=\"ko\">조직폭력배</span> (jojik pongnyeokbae) means “organised violence crowd”. Everyday Korean shortens it to <span lang=\"ko\">조폭</span>, jopok.", "<span lang=\"ko\">조직폭력배</span>，漢字寫作「組織暴力輩」，日常簡稱 <span lang=\"ko\">조폭</span>（組暴）。"], "sources": ["jopok"] },
+          { "label": "documented", "text": ["An older word is <span lang=\"ko\">건달</span>, geondal. It comes from the Gandharva, the Buddhist spirit who plays the music of heaven, and first appears in Korean family letters of the 16th century. Its meaning slid to an idler, then to a ruffian.", "較古之詞是 <span lang=\"ko\">건달</span>（geondal），出自佛教掌管天界音樂之神「乾闥婆」，最早見於十六世紀《順天金氏諺簡》。詞義其後轉為遊手好閒之人，再轉為不良之徒。"], "sources": ["nikl", "aks"] },
+          { "label": "documented", "text": ["After liberation in 1945 came <span lang=\"ko\">깡패</span>, kkangpae, built on the English word “gang”.", "1945 年光復後出現 <span lang=\"ko\">깡패</span>（kkangpae）一詞，取自英文 gang。"], "sources": ["aks"] },
+          { "label": "uncertain", "text": ["Did the violence come from Japan? One encyclopedia article says the geondal used no weapons until the early 20th century, and turned violent under the influence of the yakuza who came with Japanese rule. We have not found a second study that confirms it.", "暴力是否由日本傳入？有一篇百科條目稱，<span lang=\"ko\">건달</span> 直至二十世紀初仍不用兇器，後受隨日本統治而來之極道影響，方轉為暴力。本檔未見第二份研究證實此說。"], "sources": ["aks"] }
+        ] },
+        { "id": "kim-du-han", "title": ["Kim Du-han: the man and the legend", "金斗漢：其人與其傳說"], "claims": [
+          { "label": "documented", "text": ["Kim Du-han (1918–1972) was a gang boss in Seoul under Japanese rule. He was later elected to the National Assembly twice, in 1954 and 1965.", "金斗漢（1918–1972），日治時期首爾幫派頭目，其後兩度當選國會議員（1954 年、1965 年）。"], "sources": ["kh-politics", "kh-film", "mobrand"] },
+          { "label": "legend", "text": ["In the story most people know, he fought the yakuza out of patriotism, to protect Korean merchants. His own memoir is less tidy: he wrote that his group and the rival Hayashi group sometimes cooperated.", "坊間最熟悉之版本：他出於愛國，為保護韓國商人而力抗極道。其回憶錄所述則沒有那麼純粹：他承認己方與對手「林」組有時亦會合作。"], "sources": ["kh-film"] },
+          { "label": "fiction", "text": ["The film trilogy “The General's Son” (1990–1992) and the television drama “Rustic Period” (2002) carried that version across the country.", "電影三部曲《將軍之子》（1990–1992）與電視劇《野人時代》（2002），令此版本傳遍全國。"], "sources": ["kh-film"] }
+        ] },
+        { "id": "politics", "title": ["Gangsters in the service of politics", "為政治效力之流氓"], "claims": [
+          { "label": "documented", "text": ["Under President Syngman Rhee, “political gangsters” gathered crowds, broke up opposition rallies and threatened rivals. In 1957 gangsters tied to the ruling party stormed an opposition rally at Jangchungdan Park in Seoul.", "李承晚執政期間，「政治流氓」動員群眾、衝擊反對派集會、恐嚇政敵。1957 年，與執政自由黨有聯繫之流氓衝入首爾獎忠壇公園，襲擊反對派集會。"], "sources": ["kh-politics", "mobrand"] },
+          { "label": "documented", "text": ["On 18 April 1960 about a hundred gangsters ambushed Korea University students on their way back from a protest against election fraud. Public anger fed the mass protests of the next day, now called the April 19 Revolution.", "1960 年 4 月 18 日，高麗大學學生抗議選舉舞弊後返校，途中遭約百名流氓伏擊。民憤推動翌日大規模示威，即後世所稱「四一九革命」。"], "sources": ["kh-politics"] },
+          { "label": "documented", "text": ["In May 1961 the new military regime marched gangsters through the streets, with Yi Jeong-jae, the best known of them, at the front. He and Im Hwa-su were sentenced to death and hanged that same year.", "1961 年 5 月，新上台之軍政府押流氓遊街示眾，最為人知之李丁載走在最前。同年，他與林和秀被判死刑，處以絞刑。"], "sources": ["khan", "kh-film"] }
+        ] },
+        { "id": "law", "title": ["The law answers", "法律之回應"], "claims": [
+          { "label": "documented", "text": ["The Punishment of Violences Act dates from 20 June 1961. Under its article 4, forming, joining or being active in a group set up for violent crime is an offence in itself. A ringleader faces death, life, or at least ten years in prison. A senior member faces life or at least seven years. Anyone else faces at least two.", "《暴力行為等處罰法》於 1961 年 6 月 20 日制定。按第 4 條，組成、加入或參與以暴力犯罪為目的之團體，本身已屬犯罪：首腦可處死刑、無期徒刑或十年以上徒刑；幹部可處無期徒刑或七年以上徒刑；其他成員亦須判兩年以上徒刑。"], "sources": ["act"] },
+          { "label": "documented", "text": ["On 13 October 1990 President Roh Tae-woo declared a “war on crime”. Critics said it drew attention away from news that the military's security command had been spying on civilians.", "1990 年 10 月 13 日，總統盧泰愚宣布「向犯罪宣戰」。批評者認為，此舉意在轉移視線，因保安司令部監視平民一事剛被揭發。"], "sources": ["war", "kh-film"] },
+          { "label": "documented", "text": ["In 2024 the police were monitoring 208 groups with 5,622 members.", "2024 年，警方監察中之組織有 208 個，成員 5,622 人。"], "sources": ["kh-film"] }
+        ] },
+        { "id": "screen", "title": ["On screen", "銀幕上"], "claims": [
+          { "label": "fiction", "text": ["“Friend” (2001) drew more than eight million viewers. Its director says it is based on real events between two Busan gangs. What you see is still a film, not a record.", "《朋友》（2001）觀眾逾八百萬人次。導演稱取材自釜山兩個幫派之真實事件；然而銀幕所見仍是電影，並非紀錄。"], "sources": ["kh-film"] },
+          { "label": "fiction", "text": ["“Nameless Gangster” (2012) is set in Busan in the 1980s and early 1990s, where crime, business and politics protect one another.", "《與犯罪的戰爭》（2012）以 1980 年代至 1990 年代初之釜山為背景，寫黑道、商界與政界互相勾結。"], "sources": ["kh-politics"] }
+        ] },
+        { "id": "kind", "title": ["Is it the same kind of thing as a triad?", "與三合會是否同類？"], "claims": [
+          { "label": "documented", "text": ["South Korea's Supreme Court, in a 1997 ruling on article 4 (97do1829), described such groups as often bound together as seniors and juniors, or as elder and younger brothers, under a discipline of their own.", "韓國大法院 1997 年就第 4 條所作判決（97도1829）指出，此類組織之成員往往以前輩後輩或兄弟相稱，並受其特有紀律約束。"], "sources": ["jopok"] },
+          { "label": "uncertain", "text": ["Hong Kong's triads carry an origin legend, a set of oaths and numbered ranks. In the sources on this card we found no Korean equivalent shared between gangs. Not finding one does not prove that none existed.", "香港三合會有起源傳說、成套誓詞及以數字表示之職級。本卡所引資料之中，未見韓國各幫派共有同類傳承。未見，不等於必無。"], "sources": ["jopok", "aks"] }
+        ] }
+      ]
+    }
+  ]
+}

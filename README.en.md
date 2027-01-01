@@ -6,4 +6,13 @@ OpenTriad — the closed world of organised crime, opened: a preservation archiv
 
 Live: https://opentriad.dawnstudio.app/
 
-Initialized landing page — founding, first release in preparation. Static single page, no trackers.
+The archive is open. Its first card, [Korea: jopok](https://opentriad.dawnstudio.app/korea), comes from the excavation queue. The Hong Kong chapter and the other founding chapters are drafted and not published yet.
+
+Static site. It uses anonymous analytics (PostHog, no cookies) and respects the browser's Do Not Track setting.
+
+## Development
+
+- Cards, sources, labels and the excavation queue are written only in `cards.json`; every count on the site is computed from it.
+- A new card: add it to `cards.json` and set `card` on its queue entry; draw a 1200×630 `og-<slug>.png`; list the page in `dawn-chrome.json`; then run `node scripts/build.mjs`, `node scripts/dawn-chrome.mjs sync` and the shared `dawn-publish.mjs sync .`.
+- Every claim wears one label and has at least one source. History and culture only: never how to join or do anything.
+- Tests: `node --test tests/*.test.mjs`. A push to `main` deploys.

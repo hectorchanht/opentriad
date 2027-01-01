@@ -25,7 +25,7 @@ test('the vendored smoke script is the one RESULTS.md names (never edited here)'
   assert.ok(read('.smoke/RESULTS.md').includes(md5), md5);
 });
 
-test('README does not say "no trackers" while the page sends analytics', { todo: 'README predates PostHog (6ea0564)' }, () => {
+test('README does not say "no trackers" while the page sends analytics', () => {
   assert.match(html, /posthog\.com/, 'analytics gone: this test can go too');
   for (const f of READMES) assert.doesNotMatch(read(f), /無 tracker|no trackers/i, f);
 });
@@ -43,11 +43,11 @@ test('every I18N key is used by the page', { todo: 'footStudio lost its element 
   assert.deepEqual(Object.keys(table.en).filter((k) => !html.includes(`data-i18n="${k}"`)), []);
 });
 
-test('a workflow runs this test suite', { todo: 'tests/ runs only by hand' }, () => {
+test('a workflow runs this test suite', () => {
   assert.match(workflows, /node --test/);
 });
 
-test('the public page ships a sitemap and structured data', { todo: 'neither exists yet' }, () => {
+test('the public page ships a sitemap and structured data', () => {
   assert.ok(fs.existsSync(new URL('sitemap.xml', root)), 'sitemap.xml');
   assert.match(html, /application\/ld\+json/);
 });
