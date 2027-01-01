@@ -54,13 +54,13 @@ test('counts on the home page follow the data', () => {
   const now = counts(data);
   assert.equal(now.queue, 11);
   const d = copy();
-  d.cards.push({ ...structuredClone(d.cards[0]), slug: 'vietnam', checked: '2030-02-03' });
-  d.queue[1].card = 'vietnam';
+  d.cards.push({ ...structuredClone(d.cards[0]), slug: 'next-card', checked: '2030-02-03' });
+  d.queue.find((q) => !q.card).card = 'next-card';
   const html = build(d, index)['index.html'];
   const en = table(html).en, status = `${en.statusLine} ${en.statusBody}`;
   assert.match(status, new RegExp(`${now.cards + 1} cards published \\(2030-02-03\\)`));
   assert.match(status, new RegExp(`${now.waiting - 1} of the 11 entries`));
-  assert.match(html, /<a href="\/vietnam"/);
+  assert.match(html, /<a href="\/next-card"/);
 });
 
 test('home lists every card once, under its own chapter, and counts the Hong Kong chapter', () => {
@@ -105,6 +105,19 @@ test('the ranks card: the 1900 numbers stay as printed, and the meanings are nev
   for (const c of claims) if (c.sources.every((s) => s.endsWith('wiki'))) assert.notEqual(c.label, 'documented', c.text[0]);
   const ladder = card.sections.find((s) => s.id === 'ladder').claims.map((c) => c.text[0].match(/^\d+|^No number/)[0]);
   assert.deepEqual(ladder, ['489', '438', '415', '426', '432', '49', 'No number']);
+});
+
+test('the Vietnam card: disputed points stay open, and hearsay is never documented as fact', () => {
+  const claims = data.cards.find((c) => c.slug === 'vietnam').sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/Was there one gang/, /carried a banner/, /How many people died/, /died in Paris/, /Heaven and Earth Society/, /no shared origin legend/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/Rob the rich/).label, 'legend');
+  assert.equal(only(/documentary novel/).label, 'fiction');
+  const toll = only(/How many people died/);
+  for (const text of toll.text) for (const n of ['88', '592', '7,826']) assert.ok(text.includes(n), `${n} in ${text}`);
+  assert.deepEqual(toll.sources, ['battle-wiki', 'mccoy', 'frus']);
+  for (const c of claims) if (c.sources.every((s) => s.endsWith('wiki'))) assert.notEqual(c.label, 'documented', c.text[0]);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('Vietnam')).card, 'vietnam');
 });
 
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {

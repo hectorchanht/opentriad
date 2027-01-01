@@ -12,7 +12,7 @@
   },
   "queue": [
     { "name": ["Korea: jopok", "韓國：조직폭력배（組織暴力輩）"], "card": "korea" },
-    { "name": ["Vietnam: Bình Xuyên", "越南：平川部隊（Bình Xuyên）"] },
+    { "name": ["Vietnam: Bình Xuyên", "越南：平川部隊（Bình Xuyên）"], "card": "vietnam" },
     { "name": ["Australia: Chinese societies and local gangs", "澳洲：華人幫會與本地黑幫"] },
     { "name": ["Britain: the Krays and the London firms", "英國：Kray 兄弟與倫敦 firm"] },
     { "name": ["Canada: Chinese societies", "加拿大：華人幫會"] },
@@ -304,6 +304,69 @@
             { "label": "uncertain", "text": ["Flowers do appear in 1866: Schlegel lists minor officials “who wear flowers in their hair”, <span lang=\"zh-Hant\">頭上有花者</span>. We have found nothing that links them to the later title.", "1866 年確有「花」之記載：Schlegel 列出一類低級職員，稱「頭上有花者」。此與後來「雙花」之名有無關係，本檔未見證據。"], "sources": ["schlegel"] }
           ]
         }
+      ]
+    },
+    {
+      "slug": "vietnam",
+      "chapter": "queue",
+      "checked": "2027-01-01",
+      "title": ["Vietnam: the Bình Xuyên", "越南：平川部隊"],
+      "original": "Bình Xuyên",
+      "originalLang": "vi",
+      "description": ["A hamlet outside Saigon became a headline, then an army, then the police. The Bình Xuyên, with records, hearsay, legend and television labelled apart.", "西貢城外一條小村，先成報章頭條，再成軍隊，終掌警權。平川部隊一頁，文獻、傳聞、傳說、電視劇分開標明。"],
+      "intro": ["In 1942 the police surrounded a marsh outside Saigon and the papers cheered the end of a gang. Twelve years later men who had taken that marsh’s name ran the national police. This card follows the name, the men and the money, and counts what the end cost the people who lived there.", "1942 年，警察包圍西貢城外一片沼澤，報章歡呼匪幫覆滅。十二年後，以該地為名者執掌全國警權。本卡由此名入手，看人物，看錢財，亦看結局時居民所付代價。"],
+      "sources": {
+        "li": ["https://escholarship.org/uc/item/1771476d", "Kevin Li, “Entrepreneurs of Disorder”, PhD dissertation, UC Berkeley, 2020, full text", "Kevin Li，〈Entrepreneurs of Disorder〉，加州大學柏克萊分校博士論文，2020 年，全文"],
+        "soro": ["https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/s/selected-groups-republic-vietnam/the-binh-xuyen.html", "Special Operations Research Office, “The Binh Xuyen”, working paper for the US Army, 1966", "美國特種作戰研究處，〈The Binh Xuyen〉，為美國陸軍所撰工作文件，1966 年"],
+        "mccoy": ["https://www.akha.org/content/drugwar/mccoy/28.htm", "Alfred W. McCoy, “The Politics of Heroin in Southeast Asia”, 1972, section on the Binh Xuyen", "Alfred W. McCoy，《The Politics of Heroin in Southeast Asia》，1972 年，平川部隊一節"],
+        "frus": ["https://history.state.gov/historicaldocuments/frus1955-57v01/d156", "US military telegram from Saigon, 29 April 1955, Foreign Relations of the United States", "美國軍事顧問團西貢電報，1955 年 4 月 29 日，《美國對外關係文件集》"],
+        "frus-start": ["https://history.state.gov/historicaldocuments/frus1955-57v01/d143", "Foreign Relations of the United States, 1955–1957, Vietnam, document 143", "《美國對外關係文件集》1955–1957 年越南卷，第 143 號文件"],
+        "battle-wiki": ["https://vi.wikipedia.org/wiki/Trận_Sài_Gòn_(1955)", "Vietnamese Wikipedia, “Battle of Saigon (1955)” (Vietnamese)", "越南文維基百科「Trận Sài Gòn (1955)」條（越南文）"],
+        "name-wiki": ["https://vi.wikipedia.org/wiki/Bộ_đội_Bình_Xuyên", "Vietnamese Wikipedia, “Bình Xuyên force” (Vietnamese)", "越南文維基百科「Bộ đội Bình Xuyên」條（越南文）"],
+        "tri-wiki": ["https://vi.wikipedia.org/wiki/Huỳnh_Văn_Trí", "Vietnamese Wikipedia, “Huỳnh Văn Trí” (Vietnamese)", "越南文維基百科「Huỳnh Văn Trí」條（越南文）"],
+        "vien-wiki": ["https://en.wikipedia.org/wiki/Lê_Văn_Viễn", "English Wikipedia, “Lê Văn Viễn”", "英文維基百科「Lê Văn Viễn」條"],
+        "thanhnien": ["https://thanhnien.vn/khoi-chieu-duoi-co-dai-nghia-185274996.htm", "Thanh Niên newspaper, 12 March 2006 (Vietnamese)", "《青年報》（Thanh Niên），2006 年 3 月 12 日（越南文）"]
+      },
+      "sections": [
+        { "id": "place", "title": ["First, a place", "先有其地"], "claims": [
+          { "label": "documented", "text": ["<span lang=\"vi\">Bình Xuyên</span> was a village in the marshes south of Saigon and Cholon. In 1888 it was merged into its neighbour, <span lang=\"vi\">Chánh Hưng</span>, and by the 20th century the name had largely gone from the maps.", "<span lang=\"vi\">Bình Xuyên</span> 原是西貢、堤岸以南沼澤中一條村，1888 年併入鄰村 <span lang=\"vi\">Chánh Hưng</span>；及至二十世紀，地圖上已大致不見此名。"], "sources": ["li"] },
+          { "label": "documented", "text": ["It stayed alive in the newspapers. In the 1930s and early 1940s Saigon’s press used it for robbers, river pirates and runaways hiding among the canals.", "此名卻在報章上延續。1930 年代至 1940 年代初，西貢報界以之泛指藏身河涌之間的劫匪、河盜與逃犯。"], "sources": ["li"] },
+          { "label": "documented", "text": ["On 31 March 1942 French police surrounded the area and made 163 arrests. The papers announced the end of “the Bình Xuyên gang”. By May they were reporting new robberies.", "1942 年 3 月 31 日，法國殖民警察包圍該區，拘捕 163 人。報章宣告「平川匪幫」覆滅；同年 5 月，又見報道新劫案。"], "sources": ["li"] },
+          { "label": "uncertain", "text": ["Was there one gang, as far back as the 1920s? Alfred McCoy’s well-known book of 1972 says so. Kevin Li, who read the police bulletins and the newspapers of the time, says no: many bands worked in and around the place, and no organisation of that name existed before 1945. We follow Li, whose evidence is closer to the events.", "1920 年代是否已有一個統一幫派？Alfred McCoy 於 1972 年出版之名著如是說。Kevin Li 查閱當年警方通報與報章，結論相反：該地一帶匪幫眾多，1945 年之前並無以此為名之組織。本檔從 Li 之說，因其證據較接近事發之時。"], "sources": ["mccoy", "li"] }
+        ] },
+        { "id": "army", "title": ["Outlaws become an army, 1945", "匪幫成軍，1945 年"], "claims": [
+          { "label": "documented", "text": ["When the French came back in 1945, armed bands south of the city joined the resistance led by the Việt Minh. Their commanders met to agree on one name, and chose Bình Xuyên.", "1945 年法國人捲土重來，城南各路武裝加入越盟領導之抗戰。眾首領開會議定統一名號，選用「平川」。"], "sources": ["li"] },
+          { "label": "documented", "text": ["The first leader was <span lang=\"vi\">Dương Văn Dương</span>, known as <span lang=\"vi\">Ba Dương</span>: a duck herder and martial arts teacher who had become a gang boss. A French air strike killed him in February 1946.", "首任領袖 <span lang=\"vi\">Dương Văn Dương</span>，人稱 <span lang=\"vi\">Ba Dương</span>，曾牧鴨、授武，後成一方頭目。1946 年 2 月，他在法軍空襲中身亡。"], "sources": ["li"] },
+          { "label": "documented", "text": ["His successor was <span lang=\"vi\">Lê Văn Viễn</span>, known as <span lang=\"vi\">Bảy Viễn</span>. In 1936 a Saigon court had sentenced him and his friend <span lang=\"vi\">Mười Trí</span> to twelve years of hard labour for two robberies. Both escaped more than once from the prison island of Poulo Condore.", "繼任者 <span lang=\"vi\">Lê Văn Viễn</span>，人稱 <span lang=\"vi\">Bảy Viễn</span>。1936 年，他與好友 <span lang=\"vi\">Mười Trí</span> 因兩宗劫案，同被西貢法庭判處十二年苦役；二人其後均多次逃出崑島監獄。"], "sources": ["li"] },
+          { "label": "documented", "text": ["The numbers in these names are not ranks. <span lang=\"vi\">Bảy Viễn</span> means “Viễn the Seventh” and <span lang=\"vi\">Mười Trí</span> “Trí the Tenth”. They were a sixth and a ninth child: by southern custom the number is one higher.", "名中數字並非職級。<span lang=\"vi\">Bảy</span> 是七，<span lang=\"vi\">Mười</span> 是十；二人分別排行第六與第九，按越南南部習慣，稱呼比排行多一。"], "sources": ["li", "tri-wiki", "vien-wiki"] },
+          { "label": "uncertain", "text": ["At a mass march in Saigon in August 1945 they are said to have carried a banner. One account says it read “Binh Xuyen Bandits”, another “Binh Xuyen Assassination Committee”. We have found no photograph that settles it.", "相傳 1945 年 8 月西貢大遊行，平川眾人高舉橫額。一說上書「平川匪幫」，一說「平川暗殺委員會」。本檔未見照片可以定案。"], "sources": ["soro", "mccoy"] },
+          { "label": "documented", "text": ["The alliance broke in 1948. While Bảy Viễn was away being promoted, the Việt Minh general Nguyễn Bình had his units disarmed and several of his commanders killed. On 16 June he went over to the French side. A year later the Việt Minh’s own inspectors called the purge a mistake.", "1948 年聯盟破裂。Bảy Viễn 離營赴會接受擢升之際，越盟將領 Nguyễn Bình 派兵繳其部下軍械，數名指揮官被殺。6 月 16 日，他轉投法方。一年後，越盟檢查團亦認定此次清洗屬錯誤。"], "sources": ["li"] }
+        ] },
+        { "id": "power", "title": ["The gangster becomes the state", "匪成官府"], "claims": [
+          { "label": "documented", "text": ["In return for clearing the Việt Minh out of Saigon and Cholon, the Bình Xuyên got room to do business. Boats, buses, pigs, cattle and rice all paid. First they taxed a trade, then they took it over.", "平川部隊替法方清剿西貢、堤岸之越盟人員，換得經營空間。船、客車、豬牛、稻米，無一不付錢：先抽稅，後佔其業。"], "sources": ["li"] },
+          { "label": "documented", "text": ["The great prize was legal gambling. In January 1951, with the backing of the head of state, Bảo Đại, Bảy Viễn’s group won the contract for the casinos, among them the Grand Monde (<span lang=\"vi\">Đại Thế Giới</span>) in Cholon. The fee was 523,476 piastres a day, paid to the government.", "最大財源是合法賭業。1951 年 1 月，Bảy Viễn 一方得國家元首保大支持，取得賭場專營權，包括堤岸「大世界」（<span lang=\"vi\">Đại Thế Giới</span>）。專營費每日 523,476 元（piastre），繳予政府。"], "sources": ["li"] },
+          { "label": "documented", "text": ["The government had grown used to that money. By the end of 1949, under the previous contractors, the casinos already supplied about 27 per cent of the budget of South Vietnam.", "政府早已依賴此款。至 1949 年底，在前任承辦商手上，賭場已佔南越地方政府預算約 27%。"], "sources": ["li"] },
+          { "label": "documented", "text": ["Opium came too. McCoy, drawing on a French intelligence report and on interviews with men who had taken part, found that by 1954 the Bình Xuyên controlled nearly all of Saigon’s opium dens, with the knowledge of French military intelligence.", "鴉片亦然。McCoy 據法國情報報告及當事人訪問指出，至 1954 年，西貢煙館幾乎盡歸平川部隊控制，法國軍事情報機關知情。"], "sources": ["mccoy", "li"] },
+          { "label": "documented", "text": ["In the spring of 1954 Bảo Đại made a Bình Xuyên leader, Lai Văn Sang, director of the national security police. A group the police had once hunted now commanded them.", "1954 年春，保大委任平川部隊首領之一 Lai Văn Sang 為全國保安警察總監。昔日遭警察追捕之一群人，如今號令警察。"], "sources": ["li", "soro"] }
+        ] },
+        { "id": "end", "title": ["Six days in Saigon, 1955", "西貢六日，1955 年"], "claims": [
+          { "label": "documented", "text": ["The new prime minister, Ngô Đình Diệm, refused to renew the casino licences when they ran out on 15 January 1955. In late April he dismissed the police chief.", "新任總理吳廷琰拒絕續發賭牌，賭場牌照於 1955 年 1 月 15 日屆滿；4 月下旬，他再將警察總監革職。"], "sources": ["soro", "battle-wiki"] },
+          { "label": "documented", "text": ["Open battle began on 28 April. Mortars and fire swept crowded streets in Cholon, and the Grand Monde burned. By early May the army had driven the Bình Xuyên out of the city.", "4 月 28 日，戰鬥全面爆發。迫擊炮與大火席捲堤岸稠密街區，「大世界」亦焚毀。至 5 月初，政府軍已將平川部隊逐出市區。"], "sources": ["frus-start", "frus", "mccoy"] },
+          { "label": "uncertain", "text": ["How many people died? The government counted 88 civilians killed, 592 wounded and 7,826 homes destroyed or damaged. McCoy gives five hundred dead, two thousand wounded and twenty thousand homeless. An American telegram sent on the second day says only “heavy civilian casualties”. The true number is not known to us.", "死者幾何？政府公布平民 88 人死亡、592 人受傷、7,826 間房屋損毀。McCoy 則稱五百人死亡、二千人受傷、二萬人無家可歸。美方於開戰次日所發電報，只記「平民傷亡慘重」。確數本檔未能得知。"], "sources": ["battle-wiki", "mccoy", "frus"] },
+          { "label": "documented", "text": ["The rest held out in the mangrove swamps of Rừng Sác until about September. Bảy Viễn escaped to France with French help.", "餘部退守 <span lang=\"vi\">Rừng Sác</span> 紅樹林沼澤，約至 9 月方被肅清。Bảy Viễn 得法方協助，逃往法國。"], "sources": ["soro"] },
+          { "label": "uncertain", "text": ["He is said to have died in Paris on 27 September 1972. We have only an encyclopedia for the date.", "據稱他於 1972 年 9 月 27 日在巴黎逝世。此日期本檔只見於百科條目。"], "sources": ["vien-wiki"] },
+          { "label": "documented", "text": ["Not everyone left. One battalion went back to its old allies, the communists. In July 1967 its commander, Võ Văn Môn, spoke on Liberation Radio for the “Bình Xuyên patriotic forces”.", "並非人人離去。其中一營重投昔日盟友共產黨。1967 年 7 月，營長 Võ Văn Môn 以「平川愛國力量」之名，在解放電台發表講話。"], "sources": ["li"] }
+        ] },
+        { "id": "stories", "title": ["Robin Hoods, then traitors", "先是羅賓漢，後是叛徒"], "claims": [
+          { "label": "legend", "text": ["Rob the rich, feed the poor. A resistance newspaper told it that way in November 1947: the Bình Xuyên took only from “evil capitalists” and gave poor families rice money and cloth. Two years earlier a writer had set them beside Robin Hood and the 108 heroes of Mount Liang.", "劫富濟貧：1947 年 11 月，抗戰報章如此講述，稱平川中人只取「奸惡資本家」之財，以米錢布匹分予窮人。此前兩年，已有作家將之與羅賓漢、梁山一百零八好漢相提並論。"], "sources": ["li"] },
+          { "label": "documented", "text": ["The story changed with the alliance. After 1948 the Việt Minh called Bảy Viễn and his men traitors. After 1955 Diệm’s side did the same, and the Saigon press filled with scandal about them.", "聯盟既變，故事亦變。1948 年後，越盟斥 Bảy Viễn 一眾為叛徒；1955 年後，吳廷琰一方亦然，西貢報章滿載其醜聞。"], "sources": ["li"] },
+          { "label": "fiction", "text": ["Nguyên Hùng’s book <span lang=\"vi\">Người Bình Xuyên</span> (1988) is a “documentary novel”: it draws on interviews and party papers but almost never says which. It became the television series <span lang=\"vi\">Dưới cờ đại nghĩa</span>, first shown in Ho Chi Minh City in March 2006.", "Nguyên Hùng 所著 <span lang=\"vi\">Người Bình Xuyên</span>（《平川人》，1988）屬「紀實小說」：取材自訪談與黨內文件，卻幾乎從不註明出處。其後改編為電視劇 <span lang=\"vi\">Dưới cờ đại nghĩa</span>（《大義旗下》），2006 年 3 月在胡志明市首播。"], "sources": ["li", "thanhnien"] }
+        ] },
+        { "id": "kind", "title": ["Is it the same kind of thing as a triad?", "與三合會是否同類？"], "claims": [
+          { "label": "uncertain", "text": ["There is one thread. Bảy Viễn’s father, of Chinese descent, is reported to have led a local branch of the Heaven and Earth Society, <span lang=\"vi\">Thiên Địa Hội</span>. The report goes back to a French intelligence officer, a dramatised biography and a newspaper series printed after the defeat.", "有一線相連。Bảy Viễn 之父為華裔後人，據報曾任天地會（<span lang=\"vi\">Thiên Địa Hội</span>）一個地方分支之首領。此說出自一名法國情報官、一部戲劇化傳記，以及其敗亡後刊登之報章連載。"], "sources": ["li"] },
+          { "label": "uncertain", "text": ["We found no shared origin legend, oaths or numbered ranks in what we read. What held these men together was place, family, friendship and prison, and after 1945 an army’s chain of command. Not finding a ritual does not prove that none existed.", "本卡所讀資料之中，未見共同起源傳說、誓詞或以數字表示之職級。維繫眾人者，是地緣、親屬、交情與牢獄，1945 年後再加軍隊編制。未見儀式，不等於必無。"], "sources": ["li", "soro"] },
+          { "label": "documented", "text": ["The Chinese characters 平川 are the Vietnamese name written in Chinese. They do not make it a Chinese society.", "「平川」二字是此越南地名之漢字寫法，並不表示它是華人會黨。"], "sources": ["name-wiki", "li"] }
+        ] }
       ]
     }
   ]

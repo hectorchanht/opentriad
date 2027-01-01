@@ -13,6 +13,7 @@ self.DAWN_OFFLINE = [
   "/korea",
   "/ranks",
   "/site.webmanifest",
+  "/vietnam",
   "https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js",
   "https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline.js"
 ];
