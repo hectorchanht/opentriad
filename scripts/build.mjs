@@ -62,11 +62,11 @@ function home(html, data) {
     ...data.queue.map((q) => `<li>${q.card ? t.el('a', q.name, ` href="/${q.card}"`) : t.el('span', q.name)}</li>`),
     '</ol>', '</section>'].join('\n    ').replace(/\n {4}(?=<\/section>)/, '\n  ');
   t.zh.aq = '待發掘清單';
-  const one = c.cards === 1, hk = data.cards.filter((k) => k.chapter === 'hong-kong').length;
+  const one = c.cards === 1, hk = data.cards.filter((k) => k.chapter === 'hong-kong').length, italy = data.cards.filter((k) => k.chapter === 'italy').length;
   const status = {
     statusLine: [`The archive is open: ${c.cards} card${one ? '' : 's'} published (${newest.checked})`, `檔案庫已開：已發表 ${c.cards} 張卡（${newest.checked}）`],
-    statusBody: [`Newest card: ${newest.title[0]}. ${waiting[0]} The Hong Kong chapter has ${hk} card${hk === 1 ? '' : 's'} so far. The rest of it and the other founding chapters are drafted but not published here yet: each card is checked against its sources first. Fiction is never presented as fact.`,
-      `最新卡片：${newest.title[1]}。${waiting[1]}香港旗艦章現有 ${hk} 張卡；該章餘下卡片及其餘創始章節已有草稿，但尚未在此發表：每張卡須先核對來源。虛構絕不當作史實。`],
+    statusBody: [`Newest card: ${newest.title[0]}. ${waiting[0]} The Hong Kong chapter has ${hk} card${hk === 1 ? '' : 's'} so far, and the Italy chapter has ${italy}. The rest of both and the other founding chapters are drafted but not published here yet: each card is checked against its sources first. Fiction is never presented as fact.`,
+      `最新卡片：${newest.title[1]}。${waiting[1]}香港旗艦章現有 ${hk} 張卡，意大利章現有 ${italy} 張；兩章餘下卡片及其餘創始章節已有草稿，但尚未在此發表：每張卡須先核對來源。虛構絕不當作史實。`],
   };
   html = swap(html, /(?<=<!--archive-->)[\s\S]*?(?=<!--\/archive-->)/, `\n  ${section}\n  `);
   for (const [i, l] of ['en', 'zh'].entries()) {

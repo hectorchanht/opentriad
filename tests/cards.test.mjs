@@ -448,6 +448,30 @@ test('the Young and Dangerous card: the invented stays fiction, no real model or
   assert.doesNotMatch(shown, /新義安|和勝和|和合圖|14K|Sun Yee On|Wo Shing Wo|陳耀興|吳志雄|劉德華|Andy Lau|Hui Chi|Wong Kam|Chan Tak|Fu Hin|陸志偉|Luk Chi/i);
 });
 
+test('the Italy card: the knights stay a legend, the novel stays fiction, each first paper keeps its date, and only victims are named for a crime', () => {
+  const card = data.cards.find((c) => c.slug === 'italy'), claims = card.sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  filmsProveNothing(claims);
+  for (const s of card.sections) for (const c of s.claims) assert.equal(c.label === 'legend', s.id === 'legend', c.text[0]);
+  // the invented Spanish sect rests on a novel, and the novel is never evidence for anything else
+  for (const c of claims) assert.equal(c.label === 'fiction', c.sources.includes('fereal'), c.text[0]);
+  for (const re of [/^How old is the story/, /^Did the novel father the knights/, /^Is there an older paper/, /^When did the ’ndrangheta get its name/, /^Why do such stories look alike/]) assert.equal(only(re).label, 'uncertain', String(re));
+  const dated = { '^The first written version': ['1934'], '^Sicily, 1863': ['1863'], '^Sicily, 25 April': ['1865'], '^Naples, 1862': ['1862', '1820'], '^Calabria, 1880s': ['1888', '1890'], '^When did the': ['1929', '1920', '1921', '1955', '1884'], '^The text of 1982': ['1982', '2010'] };
+  for (const [re, years] of Object.entries(dated)) for (const t of only(new RegExp(re)).text) for (const y of years) assert.ok(t.includes(y), `${y} in ${t}`);
+  for (const name of ['Pio La Torre', 'Rosario Di Salvo', 'Carlo Alberto dalla Chiesa', 'Emanuela Setti Carraro', 'Domenico Russo', 'Giovanni Falcone', 'Francesca Morvillo', 'Paolo Borsellino', 'Emanuela Loi']) for (const l of [0, 1]) assert.ok(claims.some((c) => c.text[l].includes(name)), name);
+  // no boss, no accused, no formula of initiation
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text)].flat().join(' ');
+  assert.doesNotMatch(shown, /Riina|Provenzano|Messina Denaro|Brusca|Cutolo|Mormin|Mormil|Zingone|Doldo|battezz|baptis|blood oath|holy card|歃血|聖像/i);
+});
+
+test('home says how many cards the Italy chapter has, next to Hong Kong', () => {
+  const d = copy(), n = data.cards.filter((c) => c.chapter === 'italy').length;
+  d.cards.push({ ...structuredClone(d.cards.find((c) => c.chapter === 'italy')), slug: 'one-more' });
+  const { en, zh } = table(build(d, index)['index.html']);
+  assert.match(en.statusBody, new RegExp(`the Italy chapter has ${n + 1}\\.`));
+  assert.match(zh.statusBody, new RegExp(`意大利章現有 ${n + 1} 張`));
+});
+
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
 
