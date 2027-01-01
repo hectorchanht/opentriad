@@ -100,7 +100,7 @@ function cardPage(shell, card, data) {
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: card.title[0], description: card.description[0], url, image,
     inLanguage: ['en', 'zh-Hant-HK'], datePublished: card.checked, isAccessibleForFree: true,
     author: { '@type': 'Organization', name: 'Dawn Studio', url: 'https://dawnstudio.app/' },
-    isPartOf: { '@type': 'WebSite', name: 'OpenTriad', url: `${ORIGIN}/` }, citation: Object.values(card.sources).map((s) => encodeURI(s[0])) };
+    isPartOf: { '@type': 'WebSite', name: 'OpenTriad', url: `${ORIGIN}/` }, citation: Object.values(card.sources).map((s) => new URL(s[0]).href) };
   let page = swap(shell, /(?<=<!--\/dawn-chrome:header-->)[\s\S]*(?=<!--dawn-chrome:footer-->)/, `\n${main}\n\n  `);
   page = swap(page, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
   page = swap(page, /(?<=ld\+json">)[^<]*/, json(ld));

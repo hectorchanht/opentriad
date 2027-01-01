@@ -214,8 +214,32 @@ test('the Russia card: what the thieves told is not the record, and nobody livin
   assert.match(entry.name[1], /律賊/);
 });
 
+test('the Balkans card: the song is not the record, no lineage is claimed, and nobody convicted is named', () => {
+  const card = data.cards.find((c) => c.slug === 'balkans');
+  const claims = card.sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/word hajduk come from/, /hajduk in Chinese/, /How many were there/, /produce the gangs of the 1990s/, /anyone else behind the murder/, /explain modern crime/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const re of [/fifty thousand enemies/, /made you a hajduk/, /protector of ordinary people/]) assert.equal(only(re).label, 'legend', String(re));
+  for (const re of [/said to have a code/, /Lek said so/]) assert.equal(only(re).label, 'oral', String(re));
+  // the section on the trials rests on court reports and Amnesty, never on Wikipedia or the series
+  for (const c of card.sections.find((s) => s.id === 'court').claims) for (const s of c.sources) assert.match(s, /^(rfe|voa|tportal|kurir|amnesty)/, `${s}: ${c.text[0]}`);
+  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
+  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+  // the acquittal is stated in both languages
+  const gang = only(/trial of its own/);
+  assert.match(gang.text[0], /One man was acquitted/);
+  assert.match(gang.text[1], /一人獲判無罪/);
+  // people whose convictions are cited, and the general, stay unnamed in the text
+  for (const c of claims) assert.doesNotMatch(c.text.join(' '), /Ulemek|Legija|Jovanovi|Simovi|Kalini|Spasojevi|Milisavljevi|Gotovina/, c.text[0]);
+  // the old bandits and the modern gang never share a section, so the page draws no line of descent
+  for (const id of ['uskoks', 'songs', 'state']) for (const c of card.sections.find((s) => s.id === id).claims) assert.doesNotMatch(c.text.join(' '), /Zemun/, c.text[0]);
+  for (const c of card.sections.find((s) => s.id === 'court').claims) assert.doesNotMatch(c.text.join(' '), /hajduk|uskok/i, c.text[0]);
+  for (const text of only(/explain modern crime/).text) for (const n of ['726', '23']) assert.ok(text.includes(n), `${n} in ${text}`);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('The Balkans')).card, 'balkans');
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
-  for (const { slug } of data.cards) {
+  for (const { slug, sources } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;
     assert.deepEqual(Object.keys(t.en), Object.keys(t.zh));
     for (const [, key] of html.matchAll(/data-i18n="(\w+)"/g)) {
@@ -226,6 +250,8 @@ test('each card: both languages, static text equals the English table, own head,
     assert.equal(html.match(/og:url" content="([^"]+)"/)[1], url);
     assert.equal(html.match(/og:image" content="([^"]+)"/)[1], `https://opentriad.dawnstudio.app/og-${slug}.png`);
     assert.equal(JSON.parse(html.match(/ld\+json">([^<]*)</)[1]).url, url);
+    // a link that is already percent-encoded is not encoded again
+    assert.deepEqual(JSON.parse(html.match(/ld\+json">([^<]*)</)[1]).citation, Object.values(sources).map((s) => new URL(s[0]).href));
     assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>`));
     for (const p of [`/${slug}`, `/og-${slug}.png`, '/sitemap.xml', '/robots.txt']) assert.ok(allow.includes(p), `${p} is published`);
     const png = fs.readFileSync(new URL(`../og-${slug}.png`, import.meta.url));
