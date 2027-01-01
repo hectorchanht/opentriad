@@ -6,6 +6,10 @@
     "fiction": { "name": ["Screen and comics", "影視虛構"], "means": ["Film, television or comics. Not a record of events.", "電影、電視或漫畫創作，並非史實紀錄。"] },
     "uncertain": { "name": ["Uncertain", "存疑"], "means": ["The evidence is thin or missing, and we say so.", "證據薄弱或未見，如實標明。"] }
   },
+  "chapters": {
+    "hong-kong": ["Hong Kong", "香港"],
+    "queue": ["From the excavation queue", "出自待發掘清單"]
+  },
   "queue": [
     { "name": ["Korea: jopok", "韓國：조직폭력배（組織暴力輩）"], "card": "korea" },
     { "name": ["Vietnam: Bình Xuyên", "越南：平川部隊（Bình Xuyên）"] },
@@ -22,9 +26,11 @@
   "cards": [
     {
       "slug": "korea",
+      "chapter": "queue",
       "checked": "2027-01-01",
       "title": ["Korea: jopok", "韓國：組織暴力輩"],
       "original": "조직폭력배",
+      "originalLang": "ko",
       "description": ["A word for heaven's musician became a word for a gangster. The Korean underworld, with history, legend and film labelled apart.", "天界樂神之名，如何變成流氓之稱？韓國江湖一頁，史實、傳說、電影分開標明。"],
       "intro": ["One of the Korean words for a gangster began as the name of a heavenly musician. This card follows the word, the men and the films, and counts what it cost.", "韓文有一個稱呼流氓之詞，原是天界樂神之名。本卡由此詞入手，看人物，看電影，亦看代價。"],
       "sources": {
@@ -67,6 +73,62 @@
         { "id": "kind", "title": ["Is it the same kind of thing as a triad?", "與三合會是否同類？"], "claims": [
           { "label": "documented", "text": ["South Korea's Supreme Court, in a 1997 ruling on article 4 (97do1829), described such groups as often bound together as seniors and juniors, or as elder and younger brothers, under a discipline of their own.", "韓國大法院 1997 年就第 4 條所作判決（97도1829）指出，此類組織之成員往往以前輩後輩或兄弟相稱，並受其特有紀律約束。"], "sources": ["jopok"] },
           { "label": "uncertain", "text": ["Hong Kong's triads carry an origin legend, a set of oaths and numbered ranks. In the sources on this card we found no Korean equivalent shared between gangs. Not finding one does not prove that none existed.", "香港三合會有起源傳說、成套誓詞及以數字表示之職級。本卡所引資料之中，未見韓國各幫派共有同類傳承。未見，不等於必無。"], "sources": ["jopok", "aks"] }
+        ] }
+      ]
+    },
+    {
+      "slug": "hung-mun",
+      "chapter": "hong-kong",
+      "checked": "2027-01-01",
+      "title": ["Hong Kong: the origin of the Hung Mun", "香港：洪門起源"],
+      "original": "洪門・天地會",
+      "originalLang": "zh-Hant",
+      "description": ["Burnt monks and a magic censer, or a mutual-aid brotherhood of 1761? The triads' birth legend beside the Qing archive, each under its own label.", "火燒少林、香爐浮水，抑或 1761 年一個互助結拜組織？三合會之創會傳說與清宮檔案並列，各標其類。"],
+      "intro": ["The triads tell one story about their birth. The Qing archive tells another. This card sets them side by side, and does not blend them.", "三合會自述身世，是一個故事；清宮檔案所載，是另一個故事。本卡將兩者並列，不混為一談。"],
+      "sources": {
+        "qin1986": ["https://xueheng.nju.edu.cn/xsxx/20200816/i125650.html", "Qin Baoqi on the 1789 memorial, Historical Archives 1986 no. 1, reposted by Nanjing University (Chinese)", "秦寶琦〈天地會起源「乾隆說」新證〉，《歷史檔案》1986 年第 1 期，南京大學學衡研究院轉載"],
+        "qin2007": ["https://qsyj.ruc.edu.cn/CN/Y2007/V0/I3/64", "Qin Baoqi on the Xi Lu story, Studies in Qing History 2007 no. 3 (Chinese)", "秦寶琦〈「香花僧秘典」、「萬五道宗」、「西魯故事」與天地會起源〉，《清史研究》2007 年第 3 期"],
+        "terhaar": ["https://hdl.handle.net/1887/2603", "Barend ter Haar, “Messianism and the Heaven and Earth Society”, 1993, Leiden University repository", "Barend ter Haar（田海），〈Messianism and the Heaven and Earth Society〉，1993 年，萊頓大學典藏"],
+        "murray": ["https://www.perlego.com/book/745526/the-origins-of-the-tiandihui-pdf", "Dian Murray with Qin Baoqi, The Origins of the Tiandihui, 1994, publisher's description only", "Dian Murray、秦寶琦，《The Origins of the Tiandihui》，1994 年，僅據出版社簡介"],
+        "cao": ["https://www.aisixiang.com/data/21304.html", "Cao Xinyu, review of research on Qing secret societies, 2005–2007 (Chinese)", "曹新宇〈從非常態到常態歷史：清代秘密社會史近著述評〉"],
+        "schlegel": ["https://archive.org/details/thiantihwuihungl00schl", "Gustave Schlegel, Thian Ti Hwui: The Hung-League, Batavia, 1866", "Gustave Schlegel，《Thian Ti Hwui》（天地會），巴達維亞，1866 年"],
+        "stanton": ["https://archive.org/details/triadsocietyorh00stangoog", "William Stanton, The Triad Society, Hong Kong, 1900", "William Stanton，《The Triad Society》，香港，1900 年"],
+        "legco": ["https://www.legco.gov.hk/yr02-03/english/bc/bc55/papers/bc55-113-e.pdf", "Hong Kong Legislative Council paper on the history of the Societies Ordinance, 2003", "香港立法會文件：《社團條例》背景資料，2003 年（英文）"],
+        "police": ["https://www.police.gov.hk/info/img/pr/ycpb/triad-related_crimes.pdf", "Hong Kong Police, teaching sheet on triad offences (Chinese)", "香港警務處教材〈三合會罪行〉"]
+      },
+      "sections": [
+        { "id": "names", "title": ["The names", "名稱"], "claims": [
+          { "label": "documented", "text": ["The Heaven and Earth Society, <span lang=\"zh-Hant\">天地會</span> (Tiandihui), is also called the Hung Mun, <span lang=\"zh-Hant\">洪門</span>. “Triad” is the English name, a translation of <span lang=\"zh-Hant\">三合會</span>, the Three Unities Society.", "天地會，又稱洪門。英文 Triad 一詞，則譯自「三合會」。"], "sources": ["qin1986", "terhaar", "stanton"] },
+          { "label": "documented", "text": ["Names changed when the law closed in. In 1806 a leader in Jiangxi told officials that “Heaven and Earth Society” was banned, so his group took the three dots at the side of <span lang=\"zh-Hant\">洪</span> and became the Three Dots Society, <span lang=\"zh-Hant\">三點會</span>.", "查禁愈嚴，名目愈多。1806 年，江西一名首領供稱，因「天地會」名目犯禁，遂取「洪」字偏旁三點，改名「三點會」。"], "sources": ["qin1986"] }
+        ] },
+        { "id": "legend", "title": ["The legend: Xi Lu and the burning of Shaolin", "傳說：西魯與火燒少林"], "claims": [
+          { "label": "legend", "text": ["Under the Kangxi emperor, the land of Xi Lu invades and no general can stop it. The monks of Shaolin win the war without one imperial soldier, and ask for no office. Jealous officials then accuse them, and the court burns the monastery while they sleep.", "康熙年間，西魯來犯，諸將莫能抵擋。少林寺僧不用朝廷一兵一卒而退敵，功成不受官職。其後奸臣進讒，朝廷乘夜縱火焚寺。"], "sources": ["stanton", "terhaar", "qin2007"] },
+          { "label": "legend", "text": ["Two printed versions, of 1866 and 1900, both give 128 monks. Five get away, and the society honours them as its Five Ancestors.", "1866 年與 1900 年兩個刊印版本，均稱寺僧有一百二十八人。僅五人逃出，會內尊為「五祖」。"], "sources": ["schlegel", "stanton"] },
+          { "label": "legend", "text": ["The five find a censer floating on the water. On it are four characters: <span lang=\"zh-Hant\">反清復明</span>, overturn the Qing, restore the Ming. With the strategist Chen Jinnan and a boy who says he is a Ming prince, they swear brotherhood on the 25th day of the seventh month and take the surname Hung, <span lang=\"zh-Hant\">洪</span>. The 1900 version sets the oath at the Red Flower Pavilion.", "五人見水上浮來一香爐，上有「反清復明」四字。其後與軍師陳近南及一名自稱明室後裔之少年會合，於七月二十五日歃血結盟，以「洪」為姓。1900 年版本記結盟之地為紅花亭。"], "sources": ["schlegel", "stanton"] }
+        ] },
+        { "id": "legend-tested", "title": ["What happens when the legend is checked", "傳說經得起查證嗎？"], "claims": [
+          { "label": "documented", "text": ["The oldest known copy of the story was seized in Guangxi in 1811, fifty years after 1761. It is also the simplest: Chen Jinnan is not in it, and the young Ming lord does not yet have his later name, Zhu Hongzhu. Later copies add them.", "現存最早抄本，是 1811 年官府於廣西搜獲，距 1761 年已五十年。此本情節亦最簡單：未有陳近南，明室少主亦未有「朱洪竹」之名；兩者均見於較後抄本。"], "sources": ["qin1986", "qin2007"] },
+          { "label": "documented", "text": ["The year does not hold still. The legend says only <span lang=\"zh-Hant\">甲寅</span> (jiayin), a sign that returns every sixty years. Some readers made it 1674. The version printed in 1866 puts the oath in 1734, under another emperor. The 1811 manual uses the same sign for four separate events, and the historian Barend ter Haar calls these years “obviously mythical”.", "年份亦不固定。傳說只說「甲寅」，而甲寅每六十年一遇。有人解作 1674 年；1866 年刊印之版本，則把結盟置於雍正朝之 1734 年。1811 年抄本更有四件大事同繫於甲寅，史家 ter Haar（田海）認為此等年份顯屬神話。"], "sources": ["qin1986", "schlegel", "terhaar"] },
+          { "label": "documented", "text": ["How old is the story? Historians weigh it differently. Qin Baoqi finds no one who told it when prisoners were questioned in 1787, and dates it to about 1800. Ter Haar finds pieces of it, such as the young Ming lord and the Gaoxi temple, already in papers of 1787.", "故事有多古老？學者看法不一。秦寶琦指出，1787 年被捕者供詞無一提及，故推斷成於乾隆末至嘉慶初。田海則指出，明室少主、高溪廟等片段，已見於 1787 年文書。"], "sources": ["qin1986", "terhaar"] },
+          { "label": "uncertain", "text": ["Was there a Shaolin monastery in Fujian that the court burned? Qin reads it as the famous Henan monastery, moved south by storytellers. We have not checked the claims made for a southern Shaolin site, so this stays open.", "福建是否真有一座遭朝廷焚毀之少林寺？秦寶琦認為，是說故事者把河南嵩山少林寺移到福建。坊間所稱南少林遺址，本檔尚未核對，故存疑。"], "sources": ["qin1986"] }
+        ] },
+        { "id": "archive", "title": ["The archive: a monk named Ti Xi, 1761", "檔案：僧人提喜，1761 年"], "claims": [
+          { "label": "documented", "text": ["In 1789 two senior officials in Fujian, Wulana and Xu Sizeng, reported to the throne that a monk named Ti Xi “founded the name Heaven and Earth Society in the 26th year of Qianlong”, which is 1761. His lay name was Zheng Kai; he was also called the monk Hong Er, <span lang=\"zh-Hant\">洪二和尚</span>. Qin Baoqi found the report in the First Historical Archives in Beijing and published it in 1986.", "1789 年，閩浙總督伍拉納與福建巡撫徐嗣曾奏稱：「提喜於乾隆二十六年倡立天地會名色」，即 1761 年。提喜為僧人，俗名鄭開，又稱洪二和尚。秦寶琦於北京中國第一歷史檔案館尋得此摺，1986 年撰文發表。"], "sources": ["qin1986"] },
+          { "label": "documented", "text": ["By Qin's reconstruction, Ti Xi was back home in Zhangpu, Fujian, in 1762, and took in members at the Guanyin pavilion of Gaoxi. He died in 1779.", "據秦寶琦考證，提喜於 1762 年回到福建漳浦，在高溪觀音亭傳徒結會，1779 年身故。"], "sources": ["qin1986"] },
+          { "label": "documented", "text": ["Why join? Yan Yan, who carried the society to Taiwan, told his questioners: money for weddings and funerals, help in a fight, safety from robbers who knew the signs, and payment from those you brought in later. This answer does not mention the Ming.", "為何入會？把天地會傳入台灣之嚴煙供稱：婚姻喪葬，可得資助；與人打架，可得相幫；遇同會劫匪，可免受害；日後傳人入會，又可得酬謝。此段供詞未提及復明。"], "sources": ["qin1986"] },
+          { "label": "uncertain", "text": ["How far can this evidence be trusted? The 1789 report rests on two prisoners, Ti Xi's son and his disciple, and says itself that they were questioned under torture. Yan Yan had said the society was old, begun by men named Zhu and Li. Qin reads that as cover for Ti Xi; historians who favour an earlier date do not.", "此證據可信幾分？1789 年奏摺所據，是提喜之子與其弟子二人口供，而摺內自言曾「熬刑究詰」。嚴煙則曾供稱此會年代久遠，由朱、李二姓所創。秦寶琦認為此乃掩護提喜之辭；主張更早起源之學者則不以為然。"], "sources": ["qin1986"] }
+        ] },
+        { "id": "debate", "title": ["Where historians stand", "學界之爭"], "claims": [
+          { "label": "documented", "text": ["Cai Shaoqing argued for 1761 from the archives in 1964. Qin Baoqi and, in English, Dian Murray built on that case: a mutual-aid brotherhood first, politics later. By 1993 ter Haar could call the mutual-aid view a new consensus among social historians in China and the United States.", "1964 年，蔡少卿據檔案提出 1761 年說。其後秦寶琦，以及以英文著述之 Dian Murray，續加論證：先有互助結拜，後有政治宗旨。至 1993 年，田海已稱互助之說為中美社會史學者之新共識。"], "sources": ["qin1986", "murray", "terhaar"] },
+          { "label": "documented", "text": ["The other camp dates the society to 1674 and sees Ming loyalists behind it. Sun Yat-sen had taught an early-Qing, loyalist origin, at a time when revolutionaries wanted the societies on their side.", "另一派主張 1674 年說，認為創會者是明室遺民。孫中山亦曾稱洪門起於康熙年間、由明朝遺老所創；當時革命黨人正爭取會黨支持。"], "sources": ["qin1986", "cao"] },
+          { "label": "documented", "text": ["“Restore the Ming” did become real. Qin finds a rising in 1770 that used a supposed Ming descendant. Written oaths found in 1800 and 1808 carry the full slogan.", "「復明」其後確成口號。秦寶琦指出，1770 年已有起事者假託前明後裔。1800 年與 1808 年查獲之誓詞，則明確寫有反清復明之意。"], "sources": ["qin1986", "terhaar"] },
+          { "label": "documented", "text": ["The society first appears in the historical record in 1787, during the rising led by Lin Shuangwen in Taiwan. Afterwards it spread through Fujian, Guangdong, Guangxi and Jiangxi, and the state hunted it.", "天地會於史料中首次出現，是 1787 年，時值台灣林爽文起事。其後傳遍福建、廣東、廣西、江西，朝廷亦全力查禁。"], "sources": ["terhaar", "qin2007"] }
+        ] },
+        { "id": "hong-kong", "title": ["From the legend to Hong Kong", "由傳說到香港"], "claims": [
+          { "label": "documented", "text": ["William Stanton, a police detective, wrote in a book printed in Hong Kong in 1900 that the society had been in the colony since its founding, and that an ordinance against it was passed in 1845. Members, he added, still kept the legend's oath day as their birthday.", "警探 William Stanton 於 1900 年在香港刊行一書，稱開埠之初已有此會，1845 年即立例取締；又稱會眾仍以傳說中結盟之日為會之生辰。"], "sources": ["stanton"] },
+          { "label": "documented", "text": ["A Hong Kong ordinance of 1920 declared triad societies unlawful. Today it is an offence to belong to one, or even to claim to.", "香港 1920 年《社團條例》宣布三合會為非法社團。時至今日，身為會員，甚至僅自稱會員，均屬犯罪。"], "sources": ["legco", "police"] },
+          { "label": "fiction", "text": ["Many people know the burning of Shaolin from Hong Kong martial arts films. There it is a plot, not a record.", "不少人認識火燒少林，是由香港武俠電影而來。銀幕所見是劇情，並非紀錄。"], "sources": ["terhaar"] },
+          { "label": "uncertain", "text": ["Does an unbroken line run from Ti Xi to the Hong Kong societies of today? The name, the legend and the ritual were handed on. In the sources on this card we found no membership record that joins the two ends.", "由提喜至今日香港各社團，是否一脈相承？名稱、傳說與儀式確有流傳；然而本卡所引資料之中，未見可連接兩端之會籍紀錄。"], "sources": ["stanton", "terhaar"] }
         ] }
       ]
     }

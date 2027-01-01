@@ -41,6 +41,7 @@ test('a claim with no source, an unknown label, a missing language or a missing 
     'unknown label': (d) => { claim(d).label = 'true-story'; },
     'both languages': (d) => { claim(d).text[1] = ''; },
     'missing card': (d) => { d.queue[1].card = 'nope'; },
+    'unknown chapter': (d) => { d.cards[0].chapter = 'nope'; },
   };
   for (const [why, breakIt] of Object.entries(bad)) {
     const d = copy();
@@ -60,6 +61,27 @@ test('counts on the home page follow the data', () => {
   assert.match(status, new RegExp(`${now.cards + 1} cards published \\(2030-02-03\\)`));
   assert.match(status, new RegExp(`${now.waiting - 1} of the 11 entries`));
   assert.match(html, /<a href="\/vietnam"/);
+});
+
+test('home lists every card once, under its own chapter, and counts the Hong Kong chapter', () => {
+  const section = index.match(/<!--archive-->([\s\S]*?)<h3 id="queue"/)[1];
+  const listed = section.split('<h3').slice(1).map((s) => [s.match(/>([^<]+)</)[1], [...s.matchAll(/class="entry" href="\/([^"]+)"/g)].map((m) => m[1])]);
+  const expected = Object.entries(data.chapters).map(([id, name]) => [name[0], data.cards.filter((c) => c.chapter === id).map((c) => c.slug)]).filter(([, s]) => s.length);
+  assert.deepEqual(listed, expected);
+  assert.equal(listed.flatMap(([, s]) => s).length, data.cards.length);
+  const d = copy();
+  d.cards.push({ ...structuredClone(d.cards.find((c) => c.chapter === 'hong-kong')), slug: 'second' });
+  assert.match(table(build(d, index)['index.html']).en.statusBody, /Hong Kong chapter has 2 cards so far/);
+});
+
+test('the Hung Mun card keeps legend and history apart', () => {
+  const card = data.cards.find((c) => c.slug === 'hung-mun');
+  const labels = (id) => new Set(card.sections.find((s) => s.id === id).claims.map((c) => c.label));
+  assert.deepEqual([...labels('legend')], ['legend']);
+  for (const id of ['legend-tested', 'archive', 'debate']) assert.ok(!labels(id).has('legend'), id);
+  const says = (re) => card.sections.flatMap((s) => s.claims).filter((c) => re.test(c.text[0])).map((c) => c.label);
+  assert.ok(says(/128 monks/).every((l) => l === 'legend') && says(/128 monks/).length);
+  assert.ok(says(/1761/).every((l) => l === 'documented') && says(/1761/).length);
 });
 
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
@@ -84,7 +106,7 @@ test('each card: both languages, static text equals the English table, own head,
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
 
-test('320 px phone: a card page fits, and 繁中 shows Chinese', { skip: !CHROME && 'no Chrome' }, async (t) => {
+for (const card of data.cards) test(`320 px phone: /${card.slug} fits, and 繁中 shows Chinese`, { skip: !CHROME && 'no Chrome' }, async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'opentriad-card-'));
   const harness = `<!doctype html><pre id="out"></pre><script>
     localStorage.setItem('dawn-analytics-off', '1');
@@ -99,7 +121,7 @@ test('320 px phone: a card page fits, and 繁中 shows Chinese', { skip: !CHROME
       });
       document.getElementById('out').textContent = 'RESULT' + JSON.stringify(r) + 'END';
     };
-    f.src = '/${data.cards[0].slug}';
+    f.src = '/${card.slug}';
     document.body.appendChild(f);
   </script>`;
   const server = http.createServer((req, res) => {
@@ -114,7 +136,7 @@ test('320 px phone: a card page fits, and 繁中 shows Chinese', { skip: !CHROME
     '--virtual-time-budget=6000', '--dump-dom', `http://127.0.0.1:${server.address().port}/harness`], { timeout: 60000, maxBuffer: 1 << 24 }, (_, stdout) => done(stdout)));
   const got = JSON.parse(out.match(/RESULT(\[.*\])END/)?.[1] ?? 'null');
   assert.ok(got, 'the page loaded in Chrome');
-  assert.ok(got[0].h1.includes(data.cards[0].title[1]), got[0].h1);
-  assert.ok(got[1].h1.includes(data.cards[0].title[0]), got[1].h1);
+  assert.ok(got[0].h1.includes(card.title[1]), got[0].h1);
+  assert.ok(got[1].h1.includes(card.title[0]), got[1].h1);
   for (const x of got) assert.ok(x.width <= 320, `content is ${x.width}px wide`);
 });
