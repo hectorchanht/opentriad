@@ -16,6 +16,7 @@ self.DAWN_OFFLINE = [
   "/korea",
   "/oaths",
   "/ranks",
+  "/russia",
   "/site.webmanifest",
   "/vietnam",
   "https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js",

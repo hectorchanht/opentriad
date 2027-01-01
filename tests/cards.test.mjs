@@ -195,6 +195,25 @@ test('the Canada card: the society is kept apart from gangs, and the founding da
   assert.match(entry.name[1], /會社/);
 });
 
+test('the Russia card: what the thieves told is not the record, and nobody living is named for a crime', () => {
+  const card = data.cards.find((c) => c.slug === 'russia');
+  const claims = card.sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/When was the name first used/, /vory before the revolution/, /authorities create the vory/, /Did they keep the code/, /pictures become a code/, /really kiss the knife/, /authorities start the war/, /How many vory were left/, /Tbilisi in 1982/, /How many are there now/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const re of [/must not work, serve/, /was “crowned” at a meeting/, /a thief called the King/]) assert.equal(only(re).label, 'oral', String(re));
+  for (const re of [/loves his mother/, /read like a passport/, /Lenin or Stalin tattooed/, /Rokossovsky’s army/, /defeated became heroes/]) assert.equal(only(re).label, 'legend', String(re));
+  // the section on the law rests on courts and a human-rights report only; a novelist's or a prisoner's story is never 'documented'
+  for (const c of card.sections.find((s) => s.id === 'law').claims) for (const s of c.sources) assert.ok(['echr', 'ksrf', 'hrw'].includes(s), `${s}: ${c.text[0]}`);
+  for (const c of claims) if (c.sources.includes('shalamov')) assert.notEqual(c.label, 'documented', c.text[0]);
+  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
+  // the two people whose convictions are cited stay unnamed in the text
+  for (const c of claims) assert.doesNotMatch(c.text.join(' '), /Ashlarba|Belov|Белов/, c.text[0]);
+  for (const text of only(/Georgians at 31\.6/).text) for (const n of ['33.1', '31.6']) assert.ok(text.includes(n), `${n} in ${text}`);
+  const entry = data.queue.find((q) => q.name[0].startsWith('Russia'));
+  assert.equal(entry.card, 'russia');
+  assert.match(entry.name[1], /律賊/);
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
   for (const { slug } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;
