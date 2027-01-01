@@ -371,6 +371,24 @@ test('the Brazil card: the dead on every side are counted, the accused are not n
   assert.equal(data.queue.find((q) => q.name[0].startsWith('Brazil')).card, 'brazil');
 });
 
+test('the Guan Yu card: the police date rests on the police magazine, the shoe stories are never fact, and no ritual text is quoted', () => {
+  const card = data.cards.find((c) => c.slug === 'guan-yu');
+  const claims = card.sections.flatMap((s) => s.claims), labelled = (l) => claims.filter((c) => c.label === l).map((c) => c.text[0]);
+  for (const re of [/^Was 1931 really/, /^Is any of it a rule/, /^Why the same god/, /^What does it stand for/, /picture of home/]) assert.ok(labelled('uncertain').some((t) => re.test(t)), String(re));
+  for (const re of [/peach garden, where/, /Tang emperor founded it/]) assert.ok(labelled('legend').some((t) => re.test(t)), String(re));
+  const shoes = claims.filter((c) => /red shoes|紅鞋/.test(c.text.join(' ')));
+  assert.deepEqual(shoes.map((c) => c.label), ['oral']);
+  const altar = claims.find((c) => /set up an altar/.test(c.text[0]));
+  for (const t of altar.text) assert.ok(t.includes('1931'), t);
+  assert.deepEqual(altar.sources, ['offbeat-en', 'offbeat-zh']);
+  // a shrine is no proof of membership: the warning stays in both languages
+  const shrine = claims.find((c) => /not peculiar to Triad lodges/.test(c.text[0]));
+  assert.match(shrine.text[1], /並非三合會獨有/);
+  filmsProveNothing(claims);
+  // history only: nothing a reader could use as a rite, a sign or an answer
+  assert.doesNotMatch(claims.flatMap((c) => c.text).join(' '), /cockerel|chop off|blood|steelyard|tea ?cup|hand ?sign|雞血|歃血|茶陣|手勢|木立斗世|川大|問：|答：/i);
+});
+
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
 
