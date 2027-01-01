@@ -264,6 +264,27 @@ test('the Mexico and Colombia card: the ballad is not the record, the countries 
   assert.equal(data.queue.find((q) => q.name[0].startsWith('Mexico and Colombia')).card, 'mexico-colombia');
 });
 
+test('the India card: the film is not the record, the dead are named, the accused are not, and no faith or community explains a crime', () => {
+  const card = data.cards.find((c) => c.slug === 'india');
+  const claims = card.sections.flatMap((s) => s.claims), section = (id) => card.sections.find((s) => s.id === id).claims;
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/^Did the lost jobs fill the gangs/, /^Who wanted him dead/, /^Were those shootings genuine/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/^Why did the strike fail/).label, 'oral');
+  // a film, or a critic talking about films, proves nothing outside the screen section
+  for (const c of claims) assert.equal(c.sources.some((s) => /^film-/.test(s)), c.label === 'fiction', c.text[0]);
+  // the bombings and the police shootings rest on judgments, the inquiry and the press, never on a film or Wikipedia
+  for (const c of [...section('march'), ...section('encounters')]) for (const s of c.sources) assert.match(s, /^(sc13|srikrishna|dh|outlook|pucl)$/, `${s}: ${c.text[0]}`);
+  // the dead and the injured are named in both languages, with the Court's count
+  for (const name of ['Datta Samant', 'Priti Deshmukh', 'Baliram Gamre', 'Gulab Tare', 'Hira Dhondu Sawant', 'Kirti Ajmera']) assert.ok(claims.some((c) => c.text.every((t) => t.includes(name))), name);
+  for (const t of only(/twelve bombs exploded/).text) for (const n of ['257', '713']) assert.ok(t.includes(n), `${n} in ${t}`);
+  // people accused or convicted stay unnamed, in the text and in the source names
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Memon|Dawood|Ibrahim|Rajan|Gawli|Naik|Dutt\b|Thapa|Dossa|Salem|Mirchi|Shakeel|Satam/);
+  // no faith, caste or regional community appears in the story at all
+  assert.doesNotMatch(shown, /Muslim|Hindus?\b|Islam|Pathan|Tamil|穆斯林|回教|伊斯蘭|印度教/);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('India')).card, 'india');
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
   for (const { slug, sources } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;
