@@ -428,6 +428,26 @@ test('the societies card: every disputed year stays open, a head count is never 
   assert.doesNotMatch(shown, /向前|向華|Heung|潘林|Pan Lin|葛志|Kot Chi|珠江水|白雲香|龍飛鳳舞/);
 });
 
+test('the Young and Dangerous card: the invented stays fiction, no real model or society is matched, and the court blames no comic', () => {
+  const card = data.cards.find((c) => c.slug === 'young-and-dangerous'), claims = card.sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  filmsProveNothing(claims);
+  // every claim that tells the story, or names an invented society, wears the fiction label
+  for (const c of claims) if (/Hung Hing|Tung Sing|Ugly Kwan/.test(c.text[0])) assert.equal(c.label, 'fiction', c.text[0]);
+  for (const re of [/^The comic’s hero is no model/, /^The hero was cleaned up/]) assert.equal(only(re).label, 'fiction', String(re));
+  // the name was in a film three years before the comic, in both languages
+  for (const t of only(/^The name is older than the comic/).text) assert.match(t, /1989/);
+  for (const re of [/^So did the comic make the word/, /^Was there a real Chan Ho-nam/, /^What rating did the first film/, /^Did the comic and the films teach/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // the survey's three figures keep their order, and the court's refusal to judge the comic is stated in both languages
+  for (const t of only(/611 people/).text) assert.match(t, /45%.*33%.*13%/);
+  const ruling = only(/^The trial judge kept the report out/).text;
+  assert.match(ruling[0], /did not need to comment/);
+  assert.match(ruling[1], /無須就此置評/);
+  // no real society, alleged model, accused or victim is named
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /新義安|和勝和|和合圖|14K|Sun Yee On|Wo Shing Wo|陳耀興|吳志雄|劉德華|Andy Lau|Hui Chi|Wong Kam|Chan Tak|Fu Hin|陸志偉|Luk Chi/i);
+});
+
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
 
