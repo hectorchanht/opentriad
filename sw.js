@@ -11,6 +11,7 @@ self.DAWN_OFFLINE = [
   "/icon-512.png",
   "/",
   "/korea",
+  "/oaths",
   "/ranks",
   "/site.webmanifest",
   "/vietnam",

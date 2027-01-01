@@ -28,7 +28,7 @@ test('every claim on a page wears exactly one known label and links its sources'
       const labels = [...c.matchAll(/class="lbl lbl-(\w+)"/g)].map((m) => m[1]);
       assert.equal(labels.length, 1, c);
       assert.ok(data.labels[labels[0]], labels[0]);
-      assert.match(c, /<a href="https:\/\/[^"]+"/);
+      assert.match(c, /<a href="https?:\/\/[^"]+"/); // one journal's PDF is served over http only
     }
   }
 });
@@ -118,6 +118,25 @@ test('the Vietnam card: disputed points stay open, and hearsay is never document
   assert.deepEqual(toll.sources, ['battle-wiki', 'mccoy', 'frus']);
   for (const c of claims) if (c.sources.every((s) => s.endsWith('wiki'))) assert.notEqual(c.label, 'documented', c.text[0]);
   assert.equal(data.queue.find((q) => q.name[0].startsWith('Vietnam')).card, 'vietnam');
+});
+
+test('the oaths card: each version keeps its own numbers, and it never turns into a ceremony script', () => {
+  const claims = data.cards.find((c) => c.slug === 'oaths').sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/Why do they differ/, /insurance for people far from home/, /Were the blows ever given/, /oaths one by one/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/handed down by the Five Patriarchs/).label, 'legend');
+  for (const re of [/36 main branches/, /4 × 9 = 36/]) assert.equal(only(re).label, 'oral', String(re));
+  const numbers = (re, src, ...ns) => { const c = only(re); assert.ok(c.sources.includes(src)); for (const t of c.text) for (const n of ns) assert.ok(t.includes(n), `${n} in ${t}`); };
+  numbers(/oldest known list/, 'newbold', '1841', '35');
+  numbers(/Li counts/, 'li', '18', '35', '1841');
+  numbers(/Other lists add blows/, 'schlegel', '12', '216', '72', '108');
+  assert.deepEqual(only(/hold writings/).sources, ['law']);
+  assert.ok(only(/once a triad always a triad/).sources.includes('chankai'));
+  for (const c of claims) {
+    if (c.sources.every((s) => /^(zhwiki|wikisource)$/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+    // history only: no props, steps or signs of the ceremony
+    assert.doesNotMatch(c.text.join(' '), /cockerel|rooster|incense|prick|altar|password|hand ?sign|雞血|歃血|上香|手勢|暗號|口令/i);
+  }
 });
 
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
