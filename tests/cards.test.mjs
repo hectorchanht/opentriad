@@ -20,6 +20,15 @@ const filmsProveNothing = (claims) => {
   for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
   for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
 };
+/** A card, its claims, and `only(re)`: the one claim whose English text matches. */
+const open = (slug) => {
+  const card = data.cards.find((c) => c.slug === slug), claims = card.sections.flatMap((s) => s.claims);
+  return { card, claims, only: (re) => {
+    const hit = claims.filter((c) => re.test(c.text[0]));
+    assert.equal(hit.length, 1, String(re));
+    return hit[0];
+  } };
+};
 
 test('the committed pages are what cards.json builds', () => {
   for (const [p, text] of Object.entries(build(data, index))) assert.ok(read(p) === text, `${p} is stale: run node scripts/build.mjs`);
@@ -429,8 +438,7 @@ test('the societies card: every disputed year stays open, a head count is never 
 });
 
 test('the Young and Dangerous card: the invented stays fiction, no real model or society is matched, and the court blames no comic', () => {
-  const card = data.cards.find((c) => c.slug === 'young-and-dangerous'), claims = card.sections.flatMap((s) => s.claims);
-  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  const { card, claims, only } = open('young-and-dangerous');
   filmsProveNothing(claims);
   // every claim that tells the story, or names an invented society, wears the fiction label
   for (const c of claims) if (/Hung Hing|Tung Sing|Ugly Kwan/.test(c.text[0])) assert.equal(c.label, 'fiction', c.text[0]);
@@ -449,8 +457,7 @@ test('the Young and Dangerous card: the invented stays fiction, no real model or
 });
 
 test('the Italy card: the knights stay a legend, the novel stays fiction, each first paper keeps its date, and only victims are named for a crime', () => {
-  const card = data.cards.find((c) => c.slug === 'italy'), claims = card.sections.flatMap((s) => s.claims);
-  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  const { card, claims, only } = open('italy');
   filmsProveNothing(claims);
   for (const s of card.sections) for (const c of s.claims) assert.equal(c.label === 'legend', s.id === 'legend', c.text[0]);
   // the invented Spanish sect rests on a novel, and the novel is never evidence for anything else
