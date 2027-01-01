@@ -285,6 +285,36 @@ test('the India card: the film is not the record, the dead are named, the accuse
   assert.equal(data.queue.find((q) => q.name[0].startsWith('India')).card, 'india');
 });
 
+test('the Philippines card: the film is not the file, the dead are named, the accused are not, and no region or language explains a crime', () => {
+  const card = data.cards.find((c) => c.slug === 'philippines');
+  const claims = card.sections.flatMap((s) => s.claims), section = (id) => card.sections.find((s) => s.id === id).claims;
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/^What does OXO mean/, /^Who was behind his death/, /^How many people died/, /^Was Ama sixteen/, /^Are the gangs gone/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const re of [/Robin Hood of Tondo/, /amulet kept him from harm/]) assert.equal(only(re).label, 'legend', String(re));
+  // what prisoners said about the police and about their own peace is their account
+  for (const re of [/used the mark against them/, /life grew calmer/]) assert.equal(only(re).label, 'oral', String(re));
+  // a film proves nothing: its source backs only 'fiction', and Wikipedia alone is never 'documented'
+  for (const c of claims) if (c.sources.some((s) => /^film-/.test(s))) assert.equal(c.label, 'fiction', c.text[0]);
+  for (const c of claims) if (c.sources.every((s) => /^wiki-/.test(s))) assert.notEqual(c.label, 'documented', c.text[0]);
+  // the riots rest on judgments; the killing by police on courts, the UN and rights reporting
+  for (const c of section('bilibid')) for (const s of c.sources) assert.match(s, /^sc(65|80)$/, `${s}: ${c.text[0]}`);
+  for (const c of section('kian')) for (const s of c.sources) assert.match(s, /^(kian|hrw|un20|icc)$/, `${s}: ${c.text[0]}`);
+  // the dead are named in both languages
+  for (const name of ['Cresenciano Borromeo', 'Martin Dorado', 'Pablo Callares', 'Marcelino Javier Baltazar', 'Jesus Garcia Dizon', 'Francisco Manalo', 'Ernesto Cruz', 'Alfredo Gabieta', 'Porfirio Sanchez',
+    'Samuel Diaz', 'Salvador Alcontin', 'Almario Bautista', 'Rogelio Domingo', 'Antonio Dayao', 'Kian delos Santos']) assert.ok(claims.some((c) => c.text.every((t) => t.includes(name))), name);
+  for (const t of only(/^How many people died/).text) for (const n of ['6,200', '8,600', '20,000', '30,000']) assert.ok(t.includes(n), `${n} in ${t}`);
+  // the open trial: the plea and the presumption of innocence are stated in both languages
+  const trial = only(/International Criminal Court/);
+  assert.match(trial.text[0], /pleaded not guilty and is presumed innocent/);
+  assert.match(trial.text[1], /否認全部控罪，依法假定無罪/);
+  // people accused or convicted stay unnamed, in the text and in the source names
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Duterte|Dela Rosa|Oares|Pereda|Jerwin|Ernesto Reyes|Capistrano|Golem|Antonio Marcos|Peralta|Naval|Salazar|Macario/);
+  // no region or language group is named as a cause, or at all
+  assert.doesNotMatch(shown, /Tagalog|Visaya|Bisaya|Cebuano|Ilocano|Mindanao|他加祿|米沙鄢|宿霧/);
+  assert.equal(data.queue.find((q) => q.name[0].startsWith('The Philippines')).card, 'philippines');
+});
+
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
   for (const { slug, sources } of data.cards) {
     const html = read(`${slug}.html`), t = table(html), url = `https://opentriad.dawnstudio.app/${slug}`;
