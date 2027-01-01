@@ -16,3 +16,4 @@ OpenTriad — 打開有組織罪案的封閉世界：一個保存檔案庫，兼
 - 新增卡片：在 `cards.json` 加入卡片並填上 `chapter`；若屬待發掘清單，於該項填上 `card`；為它製作 1200×630 之 `og-<slug>.png`；把頁面加入 `dawn-chrome.json`；然後執行 `node scripts/build.mjs`、`node scripts/dawn-chrome.mjs sync` 及共用工具 `dawn-publish.mjs sync .`。
 - 每項陳述須附一個標籤及至少一個來源。只記歷史與文化，不寫入會或行事方法。
 - 測試：`node --test tests/*.test.mjs`。推送至 `main` 即部署。
+- 部署後：`node scripts/check-live.mjs` 逐檔比對線上版與本地 checkout，有差異即以 exit 1 結束。
