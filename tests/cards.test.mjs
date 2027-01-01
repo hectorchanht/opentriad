@@ -475,7 +475,7 @@ test('home says how many cards the Italy chapter has, next to Hong Kong', () => 
   const d = copy(), n = data.cards.filter((c) => c.chapter === 'italy').length;
   d.cards.push({ ...structuredClone(d.cards.find((c) => c.chapter === 'italy')), slug: 'one-more' });
   const { en, zh } = table(build(d, index)['index.html']);
-  assert.match(en.statusBody, new RegExp(`the Italy chapter has ${n + 1} and`));
+  assert.match(en.statusBody, new RegExp(`the Italy chapter has ${n + 1},`));
   assert.match(zh.statusBody, new RegExp(`意大利章現有 ${n + 1} 張`));
 });
 
@@ -497,8 +497,35 @@ test('home counts the Japan chapter after Italy, and lists it there', () => {
   assert.deepEqual(Object.keys(d.chapters).slice(0, 3), ['hong-kong', 'italy', 'japan']);
   d.cards.push({ ...d.cards.find((c) => c.slug === 'japan'), slug: 'second-japan' });
   const words = table(build(d, index)['index.html']);
-  assert.ok(words.en.statusBody.includes(`and the Japan chapter has ${n + 1}.`));
-  assert.ok(words.zh.statusBody.includes(`日本章現有 ${n + 1} 張；`));
+  assert.ok(words.en.statusBody.includes(`, the Japan chapter has ${n + 1} and`));
+  assert.ok(words.zh.statusBody.includes(`，日本章現有 ${n + 1} 張，`));
+});
+
+test('the America card: the sworn count, the police record and the legend stay apart, and the four dead are named', () => {
+  const { claims, only } = open('america');
+  filmsProveNothing(claims);
+  assert.equal(only(/^The story: on 10 September 1931/).label, 'legend');
+  for (const re of [/^Where did forty come from/, /^So how many died/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // what Valachi swore to rests on the transcript, and his 40 to 60 is the whole war's
+  const oath = only(/Four or five, Senator/);
+  assert.deepEqual([oath.label, oath.sources], ['documented', ['hearings']]);
+  assert.match(oath.text[1], /四五個/);
+  const war = only(/^Where did forty come from/);
+  assert.match(war.text[0], /fourteen months, not for one night/);
+  assert.match(war.text[1], /十四個月之幫派戰爭，並非一夜/);
+  for (const name of ['LePore', 'Monaco', 'Russo', 'Siragusa']) for (const t of only(/^So how many died/).text) assert.ok(t.includes(name), `${name} in ${t}`);
+});
+
+test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
+  const d = copy(), one = d.cards.find((c) => c.slug === 'america');
+  const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
+  assert.match(last()[0], / and the America chapter has 1\. The rest/);
+  assert.match(last()[1], /，美國章現有 1 張；/);
+  d.chapters.atlantis = ['Atlantis', '亞特蘭蒂斯'];
+  assert.doesNotMatch(last()[0], /Atlantis/);
+  d.cards.push({ ...one, slug: 'atlantis', chapter: 'atlantis' });
+  assert.match(last()[0], /, the America chapter has 1 and the Atlantis chapter has 1\. The rest/);
+  assert.match(last()[1], /，美國章現有 1 張，亞特蘭蒂斯章現有 1 張；/);
 });
 
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',

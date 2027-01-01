@@ -62,11 +62,16 @@ function home(html, data) {
     ...data.queue.map((q) => `<li>${q.card ? t.el('a', q.name, ` href="/${q.card}"`) : t.el('span', q.name)}</li>`),
     '</ol>', '</section>'].join('\n    ').replace(/\n {4}(?=<\/section>)/, '\n  ');
   t.zh.aq = '待發掘清單';
-  const one = c.cards === 1, [hk, italy, japan] = ['hong-kong', 'italy', 'japan'].map((id) => data.cards.filter((k) => k.chapter === id).length);
+  const one = c.cards === 1;
+  // every founding chapter that has a card, Hong Kong first; a new chapter needs no change here
+  const [hk, ...others] = Object.entries(data.chapters).filter(([id]) => id !== 'queue')
+    .map(([id, name]) => ({ name, n: data.cards.filter((k) => k.chapter === id).length })).filter((k) => k.n);
+  const has = [`the ${hk.name[0]} chapter has ${hk.n} card${hk.n === 1 ? '' : 's'} so far`, ...others.map((k) => `the ${k.name[0]} chapter has ${k.n}`)];
+  const chapters = [has.join(', ').replace(/, (?=[^,]*$)/, ' and ').replace(/^t/, 'T'), [`${hk.name[1]}旗艦章現有 ${hk.n} 張卡`, ...others.map((k) => `${k.name[1]}章現有 ${k.n} 張`)].join('，')];
   const status = {
     statusLine: [`The archive is open: ${c.cards} card${one ? '' : 's'} published (${newest.checked})`, `檔案庫已開：已發表 ${c.cards} 張卡（${newest.checked}）`],
-    statusBody: [`Newest card: ${newest.title[0]}. ${waiting[0]} The Hong Kong chapter has ${hk} card${hk === 1 ? '' : 's'} so far, the Italy chapter has ${italy} and the Japan chapter has ${japan}. The rest of all three and the other founding chapters are drafted but not published here yet: each card is checked against its sources first. Fiction is never presented as fact.`,
-      `最新卡片：${newest.title[1]}。${waiting[1]}香港旗艦章現有 ${hk} 張卡，意大利章現有 ${italy} 張，日本章現有 ${japan} 張；三章餘下卡片及其餘創始章節已有草稿，但尚未在此發表：每張卡須先核對來源。虛構絕不當作史實。`],
+    statusBody: [`Newest card: ${newest.title[0]}. ${waiting[0]} ${chapters[0]}. The rest of these chapters and the other founding chapters are drafted but not published here yet: each card is checked against its sources first. Fiction is never presented as fact.`,
+      `最新卡片：${newest.title[1]}。${waiting[1]}${chapters[1]}；各章餘下卡片及其餘創始章節已有草稿，但尚未在此發表：每張卡須先核對來源。虛構絕不當作史實。`],
   };
   html = swap(html, /(?<=<!--archive-->)[\s\S]*?(?=<!--\/archive-->)/, `\n  ${section}\n  `);
   for (const [i, l] of ['en', 'zh'].entries()) {
