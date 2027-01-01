@@ -131,6 +131,93 @@
           { "label": "uncertain", "text": ["Does an unbroken line run from Ti Xi to the Hong Kong societies of today? The name, the legend and the ritual were handed on. In the sources on this card we found no membership record that joins the two ends.", "由提喜至今日香港各社團，是否一脈相承？名稱、傳說與儀式確有流傳；然而本卡所引資料之中，未見可連接兩端之會籍紀錄。"], "sources": ["stanton", "terhaar"] }
         ] }
       ]
+    },
+    {
+      "slug": "hong-kong-names",
+      "chapter": "hong-kong",
+      "checked": "2027-01-01",
+      "title": ["Hong Kong: the names, and how the society arrived", "香港：三合會之名與來港之路"],
+      "original": "三合會・洪門",
+      "originalLang": "zh-Hant",
+      "description": ["Who first said “Triad”, what the three stand for, and how a banned brotherhood met Hong Kong's law in 1845. Each answer under its own label.", "「三合」指哪三者？Triad 一詞由誰先用？遭清廷查禁之會，1845 年如何遇上香港法例？逐項標明來源。"],
+      "intro": ["One society, many names. This card asks where the names come from, then follows the society to Hong Kong, as far as the papers allow.", "一會多名。本卡先問各名由來，再循文獻所及，追溯此會如何來到香港。"],
+      "sources": {
+        "milne": ["https://archive.org/details/chineserepositor1421unse", "William Milne, “Some account of a secret association in China, entitled the Triad Society”, reprinted in the Chinese Repository, February 1845", "William Milne（米憐），〈Some account of a secret association in China, entitled the Triad Society〉，《Chinese Repository》1845 年 2 月號重刊"],
+        "milne1827": ["https://www.cambridge.org/core/journals/transactions-of-the-royal-asiatic-society-of-great-britain-and-ireland/article/xiv-some-account-of-a-secret-association-in-china-entitled-the-triad-society/42B8C1D6DCD04068A2BA022F6177069D", "The same paper in the Transactions of the Royal Asiatic Society, January 1827, record only", "同一論文，《Transactions of the Royal Asiatic Society》1827 年 1 月初刊，僅據目錄頁"],
+        "ordinance": ["https://archive.org/details/chineserepositor1421unse", "Hong Kong Ordinance No. 1 of 1845, full text in the Chinese Repository, February 1845", "香港 1845 年第 1 號條例全文，載《Chinese Repository》1845 年 2 月號"],
+        "hansard": ["https://api.parliament.uk/historic-hansard/commons/1845/jun/16/hong-kong", "House of Commons debate on Hong Kong, 16 June 1845", "英國下議院辯論紀錄，1845 年 6 月 16 日"],
+        "stanton": ["https://archive.org/details/triadsocietyorh00stangoog", "William Stanton, The Triad Society, Hong Kong, 1900", "William Stanton，《The Triad Society》，香港，1900 年"],
+        "schlegel": ["https://archive.org/details/thiantihwuihungl00schl", "Gustave Schlegel, Thian Ti Hwui: The Hung-League, Batavia, 1866", "Gustave Schlegel，《Thian Ti Hwui》（天地會），巴達維亞，1866 年"],
+        "norton": ["https://archive.org/details/historylawsandc00nortgoog", "J. W. Norton-Kyshe, History of the Laws and Courts of Hongkong, vol. 1, 1898", "J. W. Norton-Kyshe，《History of the Laws and Courts of Hongkong》卷一，1898 年"],
+        "eitel": ["https://archive.org/details/europeinchinahis00eiterich", "E. J. Eitel, Europe in China, 1895", "E. J. Eitel（歐德理），《Europe in China》，1895 年"],
+        "qin1986": ["https://xueheng.nju.edu.cn/xsxx/20200816/i125650.html", "Qin Baoqi, Historical Archives 1986 no. 1, reposted by Nanjing University (Chinese)", "秦寶琦〈天地會起源「乾隆說」新證〉，《歷史檔案》1986 年第 1 期，南京大學學衡研究院轉載"],
+        "bcy": ["https://freemasonry.bcy.ca/history/chinese_freemasons/index.html", "Grand Lodge of British Columbia and Yukon, page on the Tiandihui, citing Dian Murray's book of 1994", "卑詩及育空共濟會總會網頁，引述 Dian Murray 1994 年專著"],
+        "zhwiki": ["https://zh.wikipedia.org/wiki/%E4%B8%89%E5%90%88%E6%9C%83", "Chinese Wikipedia, “三合會”, for the explanations in circulation", "中文維基百科「三合會」條目，僅用以記錄坊間說法"],
+        "ubc": ["https://ojs.library.ubc.ca/index.php/bcstudies/article/download/197457/192405/247437", "BC Studies, article on Sun Yat-sen and the Chee Kung Tong in Canada", "《BC Studies》論文，述孫中山與加拿大致公堂"],
+        "ketOn": ["https://sunyatsenhawaii.org/2008/10/22/fifth-visit-september-1903-march-1904/3/", "Sun Yat-sen in Hawaii, fifth visit, September 1903 to March 1904", "「孫中山在夏威夷」網站：第五次到訪，1903 年 9 月至 1904 年 3 月"],
+        "legco": ["https://www.legco.gov.hk/yr02-03/english/bc/bc55/papers/bc55-113-e.pdf", "Hong Kong Legislative Council paper on the history of the Societies Ordinance, 2003", "香港立法會文件：《社團條例》背景資料，2003 年（英文）"]
+      },
+      "sections": [
+        {
+          "id": "many-names",
+          "title": ["One society, many names", "一會多名"],
+          "claims": [
+            { "label": "documented", "text": ["Members and outsiders used different names. Stanton wrote in 1900 that members said Heaven and Earth Association, <span lang=\"zh-Hant\">天地會</span>, and that “Triad Society”, <span lang=\"zh-Hant\">三合會</span>, was given by Chinese who did not belong. An earlier writer, William Milne, says they chiefly called themselves the Hung family, <span lang=\"zh-Hant\">洪家</span>.", "會內會外，稱呼不同。Stanton 於 1900 年記述，會眾自稱「天地會」；「三合會」則是會外華人所起。更早之 William Milne（米憐）則稱，會眾多自稱「洪家」。"], "sources": ["stanton", "milne"] },
+            { "label": "documented", "text": ["Some names were cover. In 1806 a leader in Jiangxi said his group became the Three Dots Society, <span lang=\"zh-Hant\">三點會</span>, because “Heaven and Earth Society” was banned. Milne heard the same reason for <span lang=\"zh-Hant\">三合會</span>: a new name, taken to hide.", "部分名稱用以避禁。1806 年，江西一名首領供稱，因「天地會」犯禁而改名「三點會」。米憐所聞「三合會」之由來亦相同：改名以作掩飾。"], "sources": ["qin1986", "milne"] },
+            { "label": "documented", "text": ["The earliest <span lang=\"zh-Hant\">三合會</span> we can point to dates from January 1812, when Yan Guiqiu founded a mutual-aid society of that name in Guangdong. We have this from a page that cites Dian Murray's book, and have not seen the archive paper itself.", "本檔所知最早以「三合會」為名者，是 1812 年 1 月 Yan Guiqiu 於廣東所創之互助結會。此說轉引自引述 Dian Murray 專著之網頁，原檔未見。"], "sources": ["bcy"] },
+            { "label": "documented", "text": ["The surname hides a sum. <span lang=\"zh-Hant\">洪</span> breaks up into 3, 8, 20 and 1, <span lang=\"zh-Hant\">三八廿一</span>. Stanton prints the legend's own reason for the surname too: a red light in the eastern sky, because <span lang=\"zh-Hant\">洪</span> sounds like <span lang=\"zh-Hant\">紅</span>, red.", "「洪」字內藏數字：拆開即三、八、廿、一，即「三八廿一」。Stanton 亦載傳說所述緣由：東方天際現紅光，而「洪」與「紅」同音，故取為姓。"], "sources": ["stanton", "zhwiki"] }
+          ]
+        },
+        {
+          "id": "three",
+          "title": ["Three of what?", "「三合」指哪三者？"],
+          "claims": [
+            { "label": "documented", "text": ["Heaven, earth and man. This is the oldest explanation we have read. Milne gives it, and Schlegel gives it again in 1866.", "天、地、人。此為本檔所讀最早之解釋，見於米憐論文；Schlegel 於 1866 年亦持此說。"], "sources": ["milne", "schlegel"] },
+            { "label": "legend", "text": ["Three rivers that join. In the ritual questions printed in 1866, the new member has passed “the united waters of the three rivers”. The book names the rivers, Hoang, King and Heh, but does not say the society took its name from them.", "三河合水。1866 年刊印之會內問答，稱新丁曾渡「三河合水」，並列出三河之名（Hoang、King、Heh），惟未言會名由此而來。"], "sources": ["schlegel"] },
+            { "label": "uncertain", "text": ["Three rivers of Guangdong, or societies along them joining forces. This is often repeated today. We found it in modern summaries, and not in the older books on this card.", "又有一說，指廣東三江匯流，或三江一帶會黨聯手。此說今日常見，惟本檔只見於近人概述，未見於本卡所引舊籍。"], "sources": ["zhwiki"] },
+            { "label": "uncertain", "text": ["Which one is right? Nobody we have read proves it. The explanations may all be later than the name.", "何者為是？所讀資料均未能證實。各種解釋，或許皆出於得名之後。"], "sources": ["milne", "schlegel"] }
+          ]
+        },
+        {
+          "id": "english",
+          "title": ["The English word “Triad”", "英文 Triad 一詞"],
+          "claims": [
+            { "label": "documented", "text": ["“Triad” is older than British Hong Kong. Milne, who ran a college in Malacca, translated <span lang=\"zh-Hant\">三合會</span> as “the Society of the three united, or the Triad Society”. His paper was printed in London in 1827, after his death and fourteen years before the British took Hong Kong Island.", "Triad 一詞，早於英治香港。米憐在馬六甲主持書院，把「三合會」譯作「the Triad Society」。論文於他身後 1827 年刊於倫敦，比英人佔領香港島早十四年。"], "sources": ["milne", "milne1827"] },
+            { "label": "uncertain", "text": ["Another account ties “Triad” to the triangle on the society's seals and flags; Hong Kong police are said to have explained it that way in court. Milne's earlier paper explains the word from the Chinese name, and does not mention a triangle as its source.", "另有一說，謂 Triad 出自會中三角形印信與旗幟；據稱香港警方曾在法庭如此解釋。米憐論文較早，所據是中文名稱，並未以三角形為詞源。"], "sources": ["milne", "milne1827", "zhwiki"] }
+          ]
+        },
+        {
+          "id": "road",
+          "title": ["The road out of Fujian and Guangdong", "走出閩粵"],
+          "claims": [
+            { "label": "documented", "text": ["The society travelled with emigrants. Milne already describes it in Java, Singapore, Malacca and Penang, before there was a British Hong Kong.", "此會隨移民遠行。英治香港尚未出現，米憐已記述其見於爪哇、新加坡、馬六甲與檳城。"], "sources": ["milne", "stanton"] },
+            { "label": "documented", "text": ["Far from home the purpose shifted. Stanton writes that in China the stated aim was to bring down the Qing, while abroad it was mutual help in poverty, sickness and death, down to sending a member's bones home.", "離鄉日遠，宗旨亦變。Stanton 記述，在中國以推翻清廷為號召；在海外則以貧病相扶、身後相助為主，乃至把遺骨送返故鄉。"], "sources": ["stanton"] },
+            { "label": "documented", "text": ["Sun Yat-sen joined in Hawaii in January 1904, to win the overseas lodges for his revolution. He then helped the Chee Kung Tong, <span lang=\"zh-Hant\">致公堂</span>, rewrite its charter: “restore the Ming” gave way to “establish a republic”.", "1904 年 1 月，孫中山在夏威夷入會，以爭取海外洪門支持革命。其後協助致公堂重訂章程，「復明」改為「建立民國」。"], "sources": ["ubc", "ketOn"] }
+          ]
+        },
+        {
+          "id": "arrival",
+          "title": ["Hong Kong, 1841 to 1845", "香港，1841 至 1845 年"],
+          "claims": [
+            { "label": "documented", "text": ["Stanton dates the society in Hong Kong “from the founding of the Colony”. A history of the courts finds it there by July 1842, and records a police raid on 31 October 1844 that took 17 members.", "Stanton 稱，此會在香港之歷史始於開埠。一部法院史則稱 1842 年 7 月已確有其會，並記 1844 年 10 月 31 日警察突擊搜查，拘捕會眾十七人。"], "sources": ["stanton", "norton"] },
+            { "label": "documented", "text": ["The first law came on 8 January 1845. Ordinance No. 1 of that year made it a felony for any person “of Chinese origin” to belong to the Triad or another secret society: up to three years in prison, then a mark on the right cheek, as for army deserters, then expulsion.", "1845 年 1 月 8 日，首條法例出台。該年第 1 號條例規定，凡華人屬三合會或其他秘密會社者，即犯重罪：監禁最長三年，刑滿後依逃兵之例在右頰留下印記，再逐出香港。"], "sources": ["ordinance"] },
+            { "label": "documented", "text": ["London objected. On 16 June 1845 a minister told the Commons that the ordinance was “in some respects objectionable”, and that the Governor would be told to issue another. A second ordinance, No. 12, followed in October. It covered the Triad Society only.", "倫敦不以為然。1845 年 6 月 16 日，官員於下議院承認該條例「有若干可議之處」，將指示總督另立新例。同年 10 月，第 12 號條例出台，只針對三合會。"], "sources": ["hansard", "norton"] },
+            { "label": "uncertain", "text": ["Did the branding end? Our two sources disagree. Norton-Kyshe says the October ordinance did away with it. Stanton says it stayed, on the arm instead of the cheek, if the judge chose. We have not yet read the full text of No. 12.", "烙印之刑是否廢除？兩書所記不同。Norton-Kyshe 稱 10 月新例已廢除；Stanton 則稱仍予保留，改烙手臂，由法官酌情決定。第 12 號條例全文，本檔尚未讀到。"], "sources": ["norton", "stanton"] },
+            { "label": "documented", "text": ["Eitel, a missionary who became a Hong Kong official, was still angry in 1895. He wrote that the first ordinance made the Governor “the unconscious tool of Mandarin oppression”: men marked and sent back to China would be arrested there, tortured and executed.", "曾任傳教士、後為港府官員之歐德理，至 1895 年仍憤憤不平。他認為總督立此條例，是不自覺淪為清朝官吏壓迫之工具：帶印記者一經遣返，即遭拘捕、拷打、處決。"], "sources": ["eitel"] }
+          ]
+        },
+        {
+          "id": "settled",
+          "title": ["Settling in", "落地生根"],
+          "claims": [
+            { "label": "documented", "text": ["War sent more people over the border. After the risings in Guangdong in the 1850s were crushed, Stanton writes, many members escaped to Hong Kong and spread the society there.", "戰亂驅使更多人南來。Stanton 記述，1850 年代廣東起事失敗後，不少會眾逃到香港，並在當地傳播此會。"], "sources": ["stanton"] },
+            { "label": "documented", "text": ["The colony that banned them also hired them. In 1857 the British raised 800 porters, the “Bamboo Corps”, for the attack on Canton. Most were Hakka, and Stanton thought that “probably all were Triad men”.", "香港一面立例取締，一面僱用其人。1857 年英軍進攻廣州，招募八百名苦力，號稱「Bamboo Corps」。當中多為客家人，Stanton 認為「大概全屬三合會中人」。"], "sources": ["stanton"] },
+            { "label": "documented", "text": ["By 1886 there were several lodges, and they fought each other. Stanton names the Man On, the Fuk I Hing and the Hoi Luk, in a quarrel over money squeezed from the coolie trade. He describes rivals, not branches of one command.", "至 1886 年，香港已有多個堂口，且互相爭鬥。Stanton 列出 Man On、Fuk I Hing、Hoi Luk 三名，起因是爭奪向苦力貿易勒索所得。他筆下是對手，並非同一總部之分支。"], "sources": ["stanton"] },
+            { "label": "uncertain", "text": ["How many members? Norton-Kyshe repeats a belief that, in the later 1840s, three in four Chinese residents belonged. Stanton reports an estimate of a third of the men by 1900. Neither shows how it was counted.", "會眾有多少？Norton-Kyshe 轉述 1840 年代後期之說，稱華人居民四分之三入會；Stanton 則引述 1900 年前後之估計，約佔男性三分之一。兩者均未說明如何計算。"], "sources": ["norton", "stanton"] },
+            { "label": "documented", "text": ["The law kept returning to the subject: a new ordinance in 1887, compulsory registration of societies in 1911, and in 1920 a declaration that triad societies are unlawful.", "法例其後屢次修訂：1887 年另立新例；1911 年規定社團必須註冊；1920 年宣布三合會為非法社團。"], "sources": ["stanton", "legco"] }
+          ]
+        }
+      ]
     }
   ]
 }

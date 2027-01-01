@@ -69,9 +69,9 @@ test('home lists every card once, under its own chapter, and counts the Hong Kon
   const expected = Object.entries(data.chapters).map(([id, name]) => [name[0], data.cards.filter((c) => c.chapter === id).map((c) => c.slug)]).filter(([, s]) => s.length);
   assert.deepEqual(listed, expected);
   assert.equal(listed.flatMap(([, s]) => s).length, data.cards.length);
-  const d = copy();
-  d.cards.push({ ...structuredClone(d.cards.find((c) => c.chapter === 'hong-kong')), slug: 'second' });
-  assert.match(table(build(d, index)['index.html']).en.statusBody, /Hong Kong chapter has 2 cards so far/);
+  const d = copy(), hk = data.cards.filter((c) => c.chapter === 'hong-kong').length;
+  d.cards.push({ ...structuredClone(d.cards.find((c) => c.chapter === 'hong-kong')), slug: 'one-more' });
+  assert.match(table(build(d, index)['index.html']).en.statusBody, new RegExp(`Hong Kong chapter has ${hk + 1} cards so far`));
 });
 
 test('the Hung Mun card keeps legend and history apart', () => {
@@ -82,6 +82,15 @@ test('the Hung Mun card keeps legend and history apart', () => {
   const says = (re) => card.sections.flatMap((s) => s.claims).filter((c) => re.test(c.text[0])).map((c) => c.label);
   assert.ok(says(/128 monks/).every((l) => l === 'legend') && says(/128 monks/).length);
   assert.ok(says(/1761/).every((l) => l === 'documented') && says(/1761/).length);
+});
+
+test('the names card: open questions stay open, and the law is quoted from its text', () => {
+  const claims = data.cards.find((c) => c.slug === 'hong-kong-names').sections.flatMap((s) => s.claims);
+  const only = (re) => { const hit = claims.filter((c) => re.test(c.text[0])); assert.equal(hit.length, 1, String(re)); return hit[0]; };
+  for (const re of [/Three rivers of Guangdong/, /Which one is right/, /triangle/, /Did the branding end/, /How many members/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/united waters of the three rivers/).label, 'legend');
+  assert.deepEqual(only(/8 January 1845/).sources, ['ordinance']);
+  assert.ok(only(/older than British Hong Kong/).sources.includes('milne'));
 });
 
 test('each card: both languages, static text equals the English table, own head, in the sitemap', () => {
