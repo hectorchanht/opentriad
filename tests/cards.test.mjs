@@ -691,6 +691,26 @@ test('the severed finger card: the sword story stays a story, each count keeps i
   assert.doesNotMatch(shown, /knife|blade|chisel|cloth|an(a)?esthetic|tourniquet|菜刀|短刀|匕首|砧板|麻醉|白布|Yamaguchi|Inagawa|Sumiyoshi|山口組|稻川會|住吉會/i);
 });
 
+test('the Kobe docks card: the dead man and the overseer are not named, what the law says comes from its text, and open causes stay open', () => {
+  const { card, claims, only } = open('kobe-docks');
+  filmsProveNothing(claims);
+  for (const re of [/^Is there a paper from 1915/, /^Who was he/, /^Did the law end the trade/, /^How much of the port/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // the Act is quoted from the Act, and its silence is part of the finding
+  assert.deepEqual(only(/^The Port Labour Act was/).sources, ['law65']);
+  assert.match(only(/^The Port Labour Act was/).text[0], /never mentions/);
+  // figures stay beside their years in both languages
+  for (const t of only(/^Did the law end/).text) assert.match(t, /30,710 day labourers in 1966, 5,070 in 1975 and 1,462 in 1984|1966 年為 30,710 人，1975 年為 5,070 人，1984 年為 1,462 人/);
+  for (const t of only(/^Scholars of Kobe/).text) assert.match(t, /1961[\s\S]*12,000[\s\S]*8,000/);
+  // the official's two answers stay apart, each with its own minutes
+  assert.deepEqual(only(/^In May 1966/).sources, ['diet-66may']);
+  assert.ok(only(/^Less than four weeks/).sources.includes('diet-66jun'));
+  // books seen only in excerpt say so
+  for (const k of ['kagawa', 'fukuri', 'taoka']) { assert.match(card.sources[k][1], /read in excerpt/); assert.match(card.sources[k][2], /僅讀節錄/); }
+  // no accused or victim by name, nothing of today's gangs
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Hanamoto|Yoshimura|花本|吉村|姜寿晟|岡精義|Shinoda|篠田|司忍|Takayama|高山清司|弘道会|弘道會|Kobe Yamaguchi-gumi|神戶山口組/);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
