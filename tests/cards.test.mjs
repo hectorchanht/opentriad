@@ -556,16 +556,43 @@ test('the Commission trial card: membership is not the crime, the slogan stays o
   assert.doesNotMatch(shown, /Indelicato|Persico|Corallo|Langella|Santoro|Scopo|Furnari|Avellino|DiLeo|Russo|Manocchio|Giuliani|Chertoff/);
 });
 
+test('the five families card: each teller keeps his own distance and his own count, and the founding year is not stated as a finding', () => {
+  const { card, claims, only } = open('five-families');
+  filmsProveNothing(claims);
+  const section = (id) => card.sections.find((s) => s.id === id).claims;
+  // the popular story is told once, as a legend, and the year stays open
+  assert.equal(only(/^The usual story/).label, 'legend');
+  assert.equal(only(/^So was it all founded in 1931/).label, 'uncertain');
+  assert.match(only(/^So was it all founded in 1931/).text[1], /未見任何 1931 年文件/);
+  // who was there, and who was not
+  assert.match(only(/^He was not in the room/).text[1], /不在現場/);
+  assert.deepEqual(only(/^Lonardo stood furthest away/).sources, ['trial']);
+  // the chairman did the counting; the names make six
+  assert.match(only(/^On 2 October Valachi named/).text[0], /Did I count five, Senator/);
+  assert.match(only(/^Count the names/).text[1], /共六人/);
+  assert.match(only(/^Did Maranzano create the families/).text[0], /Not by Valachi’s own account/);
+  // four accounts of the seats, each from its own source, none merged
+  assert.equal(section('commission').length, 5);
+  assert.deepEqual(only(/^Bonanno: seven/).sources, ['bonanno']);
+  assert.deepEqual(only(/^Attorney General Robert Kennedy/).sources, ['hearings']);
+  for (const t of only(/^Attorney General Robert Kennedy/).text) assert.match(t, /9 and 12|九至十二/);
+  // an indictment is a charge
+  assert.match(only(/^The indictment dated/).text[0], /That was a charge/);
+  // the prosecutor is an office, and nobody alive is tied to a crime
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Giuliani|Chertoff|Persico|Corallo|Furnari|Indelicato/);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
-  assert.match(last()[0], / and the America chapter has 3\. The rest/);
-  assert.match(last()[1], /，美國章現有 3 張；/);
+  assert.match(last()[0], / and the America chapter has 4\. The rest/);
+  assert.match(last()[1], /，美國章現有 4 張；/);
   d.chapters.atlantis = ['Atlantis', '亞特蘭蒂斯'];
   assert.doesNotMatch(last()[0], /Atlantis/);
   d.cards.push({ ...one, slug: 'atlantis', chapter: 'atlantis' });
-  assert.match(last()[0], /, the America chapter has 3 and the Atlantis chapter has 1\. The rest/);
-  assert.match(last()[1], /，美國章現有 3 張，亞特蘭蒂斯章現有 1 張；/);
+  assert.match(last()[0], /, the America chapter has 4 and the Atlantis chapter has 1\. The rest/);
+  assert.match(last()[1], /，美國章現有 4 張，亞特蘭蒂斯章現有 1 張；/);
 });
 
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
