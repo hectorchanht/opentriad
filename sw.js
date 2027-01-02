@@ -4,6 +4,7 @@ self.DAWN_OFFLINE = [
   "/apple-touch-icon.png",
   "/australia",
   "/balkans",
+  "/battles-without-honor",
   "/brazil",
   "/britain",
   "/camorra",

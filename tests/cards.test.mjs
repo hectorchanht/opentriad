@@ -492,6 +492,24 @@ test('the Japan card: the insults keep their dates, the knightly descent stays a
   assert.doesNotMatch(shown, /-gumi|-kai\b|山口組|住吉会|住吉會|稲川|稻川|後藤組|Taoka|田岡|sakazuki|盃|yubitsume|斷指/i);
 });
 
+test('the Hiroshima film card: the film is not the record, disputed dates stay open, and no gang of today is named', () => {
+  const { card, claims, only } = open('battles-without-honor');
+  filmsProveNothing(claims);
+  for (const re of [/^When did it end/, /^How long did he take/, /^Two portraits/, /^Japanese Wikipedia adds/, /^Whose story is it/, /^So is it a true story/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.deepEqual(claims.filter((c) => c.label === 'fiction').map((c) => c.sources), [['film-battles']]);
+  // the police count comes from the police, and each end date keeps its teller
+  assert.deepEqual(only(/^The next round/).sources, ['npa', 'chronology']);
+  for (const t of only(/^The next round/).text) assert.match(t, /1963[\s\S]*1989/);
+  for (const t of only(/^When did it end/).text) for (const f of ['1963', '1964', '1967']) assert.ok(t.includes(f), `${f} in ${t}`);
+  // the makers' own disclaimer stays, in both languages
+  assert.match(only(/^How true did its makers/).text[0], /could not say that the films were true/);
+  assert.match(only(/^How true did its makers/).text[1], /不能說此系列屬實/);
+  // books seen only as snippets say so
+  for (const s of Object.values(card.sources)) if (s[0].includes('books.google')) { assert.match(s[1], /read in excerpt/); assert.match(s[2], /僅讀節錄/); }
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /-gumi|-kai\b|山口組|共政会|共政會|打越|山村組|本多会|sakazuki|盃/i);
+});
+
 test('home counts the Japan chapter after Italy, and lists it there', () => {
   const d = copy(), n = d.cards.filter((c) => c.chapter === 'japan').length;
   assert.deepEqual(Object.keys(d.chapters).slice(0, 3), ['hong-kong', 'italy', 'japan']);
