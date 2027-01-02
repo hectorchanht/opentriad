@@ -775,6 +775,31 @@ test('the oyabun-kobun card: first examples are not called origins, the judgment
   assert.doesNotMatch(shown, /(?<!for the )\bsake\b|清酒|斟酒|three sips|sakazuki|six-four/i);
 });
 
+test('the undercover card: evidence is not guilt, thin research stays thin, and no officer, accused person or society is named', () => {
+  const { card, claims, only } = open('undercover');
+  filmsProveNothing(claims);
+  for (const re of [/^How old is it, then/, /^How often does such evidence fail/, /^What of Hong Kong/, /^Who asked for the other ending/, /^So do the films tell/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // a novel's plot is fiction, even when it is the witness for a word
+  for (const re of [/^The word for an undercover officer/, /^In the sequel/]) assert.equal(only(re).label, 'fiction', String(re));
+  // the 2000 ruling let a trial go on, and the card says that we read a press release from the side that prosecuted
+  assert.match(only(/^In June 2000/).text[0], /not a finding of guilt\. We read it in the press release of the ICAC/);
+  assert.match(only(/^In June 2000/).text[1], /並非裁定有罪。本檔所據為廉政公署新聞稿/);
+  // the man in the restaurant was cleared on appeal
+  assert.match(only(/^An officer can be believed/).text[0], /had not been proved beyond doubt/);
+  assert.match(only(/^An officer can be believed/).text[1], /未能在毫無疑點下證實/);
+  // the review has no Hong Kong study in it
+  for (const t of only(/^Psychologists have measured/).text) assert.match(t, /2025[\s\S]*365/);
+  assert.match(only(/^What of Hong Kong/).text[0], /None of the six studies is from here/);
+  // both accounts of the second ending stay
+  assert.deepEqual(only(/^Who asked for the other ending/).sources, ['criterion', 'versions']);
+  // partial readings say so
+  for (const k of ['cfa10', 'ca240', 'star']) { assert.match(card.sources[k][1], /the part shown free/); assert.match(card.sources[k][2], /僅讀免費部分/); }
+  const shown = [card.title, card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Woo Lai|Lam Tat|Ng Sai|林達明|丘健良|郭堅國|譚小明|羅文周|Addy|Li Chi-kin|Wah Jai|華仔|全一志|福義興|Fuk Yee|新義安|和勝和|14K|Sun Yee On|Wo Shing Wo/);
+  // how an officer is tested or placed is left out
+  assert.doesNotMatch(shown, /\bsinging\b|\bsang to\b|唱歌|guardian|監護人|headmaster|校長/i);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
