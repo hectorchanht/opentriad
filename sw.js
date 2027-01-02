@@ -31,6 +31,7 @@ self.DAWN_OFFLINE = [
   "/korea",
   "/mexico-colombia",
   "/oaths",
+  "/oyabun-kobun",
   "/philippines",
   "/ranks",
   "/russia",

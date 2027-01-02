@@ -754,6 +754,27 @@ test('the kong-so card: no rank is given the talks, an unproved charge stays unp
   assert.doesNotMatch(shown, /Liu Chi Fung|Lam Wing Sum|Ng Wing Ho|Wong Sing Chi|廖子鳳|林永森|伍偉浩|郭堅國|譚小明|羅文周|李嘉軒|蔡家輝|全一志|新義安|和勝和|14K|Sun Yee On|Wo Shing Wo/);
 });
 
+test('the oyabun-kobun card: first examples are not called origins, the judgment stays civil, and nobody in the court cases is named', () => {
+  const { card, claims, only } = open('oyabun-kobun');
+  filmsProveNothing(claims);
+  for (const re of [/^Did the gamblers borrow/, /^Was it shelter or control/, /^So is the bond a family/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/^A yakuza saying/).label, 'oral');
+  // each sense keeps its own year, in both languages
+  assert.ok(only(/^The oldest example of/).text.every((t) => t.includes('1676')));
+  for (const t of only(/^The boss comes later/).text) assert.match(t, /1765[\s\S]*1773/);
+  // the survey keeps both answers, so "most" cannot become "all"
+  for (const t of only(/^The police put it to the test/).text) assert.match(t, /392[\s\S]*64\.0[\s\S]*20\.9/);
+  // the judgment is read from the judgment, and it is compensation, not a conviction
+  for (const re of [/^In August 1995/, /^The bond became evidence/, /^The judgment is about money/]) assert.deepEqual(only(re).sources, ['sc2004']);
+  assert.match(only(/^The judgment is about money/).text[0], /not guilt\. It did not find that the head had ordered/);
+  assert.match(only(/^The judgment is about money/).text[1], /並非刑責。法院並未認定首領下令開槍/);
+  for (const t of only(/^How often was it tried/).text) assert.match(t, /2008/);
+  const shown = [card.title, card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Watanabe|渡辺芳則|渡邊芳則|Nakano|中野会|中野會|Takumi|宅見|Yamaguchi-gumi|山口組|Aizu|会津|會津|Kyokury|旭琉|Sumiyoshi|住吉会|藤武/);
+  // the cup is mentioned as evidence, never described as a ceremony
+  assert.doesNotMatch(shown, /(?<!for the )\bsake\b|清酒|斟酒|three sips|sakazuki|six-four/i);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
