@@ -30,6 +30,7 @@ self.DAWN_OFFLINE = [
   "/philippines",
   "/ranks",
   "/russia",
+  "/sicily-lemons",
   "/site.webmanifest",
   "/societies",
   "/vietnam",

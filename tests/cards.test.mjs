@@ -603,6 +603,29 @@ test('the camorra card: no claim rests the murders on the informer alone, the ve
   assert.doesNotMatch(shown, /Alfano|Erricone|Rapi\b|Vitt?ozzi|De Marinis|Morra|Sortino|Cutolo|Casalesi|Secondigliano|Di Lauro|initiat|入會/);
 });
 
+test('the Sicily card: the lemon theory stays a theory, the studies that disagree stand side by side, and no suspect is named', () => {
+  const { card, claims, only } = open('sicily-lemons');
+  filmsProveNothing(claims);
+  // the question in the title is never answered with a yes
+  for (const re of [/^So did the mafia grow out of/, /^Did one grove owner’s complaint/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.match(only(/^So did the mafia grow out of/).text[0], /not where it was born/);
+  assert.match(only(/^So did the mafia grow out of/).text[1], /而非約二十年前生於何處/);
+  // the sect of avengers is a tale that the report repeats
+  assert.deepEqual(claims.filter((c) => c.label === 'legend').map((c) => c.sources), [['report']]);
+  // Franchetti is not made to say what the economists say
+  assert.match(only(/^Did he say that lemons caused it/).text[0], /\? No\./);
+  assert.deepEqual(only(/^Did he say that lemons caused it/).sources, ['franchetti']);
+  // the study's own counter-example and the rival study stay, with their figures
+  for (const t of only(/^Their own table/).text) assert.match(t, /54%[\s\S]*24%[\s\S]*40%[\s\S]*82%/);
+  for (const t of only(/^They used an inquiry/).text) assert.match(t, /(51[\s\S]*143|143[\s\S]*51)[\s\S]*20[\s\S]*54/);
+  assert.ok(only(/^Another team reached the opposite/).sources.includes('sulphur'));
+  // the report came first, so it cannot be an answer to Franchetti
+  assert.match(only(/^A parliamentary commission/).text[0], /September 1876[\s\S]*neither was written as a reply/);
+  // no suspect, no gang of today, no rite
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Giammona|Carollo|Licata|Riina|Provenzano|Messina Denaro|Vizzini|Corleone|initiat|入會/);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
