@@ -711,16 +711,39 @@ test('the Kobe docks card: the dead man and the overseer are not named, what the
   assert.doesNotMatch(shown, /Hanamoto|Yoshimura|花本|吉村|姜寿晟|岡精義|Shinoda|篠田|司忍|Takayama|高山清司|弘道会|弘道會|Kobe Yamaguchi-gumi|神戶山口組/);
 });
 
+test('the Valachi card: what he was told stays apart from what he saw, each denial keeps its own words, and no first date is claimed', () => {
+  const { card, claims, only } = open('valachi');
+  filmsProveNothing(claims);
+  for (const re of [/^How much of it all was first-hand/, /^So did the FBI deny/, /^Was 4 August the first/, /^Was it a name at all/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.equal(only(/^A story went round/).label, 'legend');
+  // hearsay is marked with his own words, in both languages
+  assert.match(only(/^He told the senators how/).text[0], /I wasn’t there, but I was told/);
+  assert.match(only(/^He told the senators how/).text[1], /我不在場/);
+  for (const t of only(/^On the murder of Albert Anastasia/).text) assert.match(t, /you have no proof of that\?” “No, sir|並無證據？」他答：「沒有/);
+  // the sentence of 1962 is never cut before its second half, and the memo of 1961 stands beside it
+  for (const t of only(/^In January 1962/).text) assert.match(t, /loose connections among controlling groups|確有鬆散聯繫/);
+  assert.match(only(/^By then his own offices/).text[0], /3 November 1961/);
+  // the name came to the FBI before it came from him
+  for (const t of only(/^The FBI first had the name/).text) assert.match(t, /1961[\s\S]*La Causa Nostra/);
+  // the chart was drawn before he was asked, or it checks nothing
+  for (const t of only(/^Buffalo gave the best test/).text) assert.match(t, /before Valachi was consulted|其時無人徵詢過 Valachi/);
+  // books and bulletins seen only in excerpt say so
+  for (const k of ['bulletin62', 'gentry', 'haskins', 'informer', 'chicago']) { assert.match(card.sources[k][1], /read in excerpt/); assert.match(card.sources[k][2], /僅讀節錄/); }
+  // no secret informant is named, and no rite is told
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Costanza|Santantonio|Scarpa|Ferrini|Piscopo|Riccobene|Maniaci|Scafidi|Farina|Teresa|\bknife\b|burn|blood|oath of|歃血|燒/i);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
-  assert.match(last()[0], / and the America chapter has 4\. The rest/);
-  assert.match(last()[1], /，美國章現有 4 張；/);
+  assert.match(last()[0], / and the America chapter has 5\. The rest/);
+  assert.match(last()[1], /，美國章現有 5 張；/);
   d.chapters.atlantis = ['Atlantis', '亞特蘭蒂斯'];
   assert.doesNotMatch(last()[0], /Atlantis/);
   d.cards.push({ ...one, slug: 'atlantis', chapter: 'atlantis' });
-  assert.match(last()[0], /, the America chapter has 4 and the Atlantis chapter has 1\. The rest/);
-  assert.match(last()[1], /，美國章現有 4 張，亞特蘭蒂斯章現有 1 張；/);
+  assert.match(last()[0], /, the America chapter has 5 and the Atlantis chapter has 1\. The rest/);
+  assert.match(last()[1], /，美國章現有 5 張，亞特蘭蒂斯章現有 1 張；/);
 });
 
 const CHROME = [process.env.CHECK_SITE_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
