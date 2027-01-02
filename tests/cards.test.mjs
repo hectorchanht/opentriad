@@ -583,6 +583,26 @@ test('the five families card: each teller keeps his own distance and his own cou
   assert.doesNotMatch(shown, /Giuliani|Chertoff|Persico|Corallo|Furnari|Indelicato/);
 });
 
+test('the camorra card: no claim rests the murders on the informer alone, the verdict stays open, the legend and the film stay apart, and no killer is named', () => {
+  const { card, claims, only } = open('camorra');
+  filmsProveNothing(claims);
+  // one legend, one film, and the two questions the sources cannot settle
+  assert.deepEqual(claims.filter((c) => c.label === 'legend').map((c) => c.sources), [['wiki-cuocolo']]);
+  assert.ok(only(/^Luigi Zampa’s film/).sources.includes('film-zampa'));
+  for (const re of [/^Was the city really about to be sacked/, /^So who killed them/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // the informer's word is called his word, and he is not believed the second time either
+  assert.match(only(/^Early in 1907/).text[0], /only his word/);
+  assert.match(only(/^Early in 1907/).text[1], /只憑他一人之言/);
+  assert.match(only(/^So who killed them/).text[0], /goes too far in clearing everyone/);
+  // each figure keeps its source beside it
+  for (const t of only(/^Silvio Spaventa/).text) assert.match(t, /Monnier[\s\S]*(hundred|約百人)[\s\S]*Fiore[\s\S]*(eleven|十一人)/);
+  for (const t of only(/^The trial was held/).text) assert.match(t, /39[\s\S]*47/);
+  for (const t of only(/^In April 1861/).text) assert.match(t, /1,029[\s\S]*(inflated|偏高)/);
+  // the accused stay unnamed, and so does everything after them: no gang of today, no rite
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Alfano|Erricone|Rapi\b|Vitt?ozzi|De Marinis|Morra|Sortino|Cutolo|Casalesi|Secondigliano|Di Lauro|initiat|入會/);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
