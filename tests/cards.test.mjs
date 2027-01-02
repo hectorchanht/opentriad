@@ -819,6 +819,25 @@ test('the yakuza-screen card: partial readings say so, nobody is called guilty, 
   assert.doesNotMatch(shown, /Yamaguchi-gumi|山口組|Sumiyoshi|住吉|Taoka|田岡|Okada|岡田|Shund[oō]|俊藤|Japan Trade|ジャパン・トレード/i);
 });
 
+test('the tea-signals card: a copy is not a witness, missing eyewitnesses are admitted, and no pattern, verse or hand sign is shown', () => {
+  const { card, claims, only } = open('tea-signals');
+  filmsProveNothing(claims);
+  for (const re of [/^Is that the tea code/, /^So how many witnesses/, /^Does that rest on memory/, /^We found no dated report/]) assert.equal(only(re).label, 'uncertain', String(re));
+  for (const re of [/^The Alliance of Hung Sect/, /^Shenmue II/]) assert.equal(only(re).label, 'fiction', String(re));
+  assert.equal(only(/^People say so/).label, 'oral');
+  // the draft was wrong about Pickering, and the card says so in both languages
+  assert.match(only(/^Our draft also named W\. A\. Pickering/).text[0], /that was wrong[\s\S]*never a code/);
+  assert.match(only(/^Our draft also named/).text[1], /實誤[\s\S]*從未提及以茶為暗號/);
+  // the copying rests on the historians who compared the books, not on our own guess
+  assert.deepEqual(only(/^In November 1911/).sources, ['sunjiang', 'terhaar']);
+  assert.match(only(/^We found no dated report/).text[0], /That proves little/);
+  assert.match(only(/^We found no dated report/).text[1], /不足為反證/);
+  for (const k of ['qing', 'zhuang', 'xiao', 'qin', 'terhaar', 'hirayama', 'advert']) { assert.match(card.sources[k][1], /read in excerpt/); assert.match(card.sources[k][2], /僅讀節錄/); }
+  // nothing a reader could copy: no count of cups, no placing, no way to hold one, no answer
+  const shown = [card.title, card.intro, card.description, ...claims.map((c) => c.text)].flat().join(' ');
+  assert.doesNotMatch(shown, /\b(?:one|two|three|four|five|six|seven) (?:tea-?)?(?:cups|bowls)\b|spout|fingers?\b|thumb|half[- ]full|chop-?stick|[一二兩三四五六七八]指|拇指|壺嘴|壺口|[一二兩三四五六七](?:碗|杯|盃)(?!茶)|滿碗|半碗/i);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };

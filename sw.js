@@ -38,6 +38,7 @@ self.DAWN_OFFLINE = [
   "/sicily-lemons",
   "/site.webmanifest",
   "/societies",
+  "/tea-signals",
   "/undercover",
   "/valachi",
   "/vietnam",
