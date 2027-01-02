@@ -644,6 +644,30 @@ test('the Sicily card: the lemon theory stays a theory, the studies that disagre
   assert.doesNotMatch(shown, /Giammona|Carollo|Licata|Riina|Provenzano|Messina Denaro|Vizzini|Corleone|initiat|入會/);
 });
 
+test('the Calabria card: witnesses stay apart from the accused, each count and each first date keeps its teller, and the good old society stays a legend', () => {
+  const { card, claims, only } = open('calabria-trials');
+  filmsProveNothing(claims);
+  // what the papers cannot settle stays open, and the honourable past is the one legend
+  for (const re of [/^Which ruling came first/, /^Was it one society or many/, /^Why did insiders talk/, /^What would the women have said/, /^So when did it begin/]) assert.equal(only(re).label, 'uncertain', String(re));
+  assert.deepEqual(claims.filter((c) => c.label === 'legend').map((c) => c.sources), [['name']]);
+  // the legend is answered in the very next claim, by the trials
+  const at = claims.findIndex((c) => c.label === 'legend');
+  assert.match(claims[at + 1].text[0], /^The trials show nothing like it[\s\S]*no evidence of the organisation before the 19th century/);
+  // figures and dates keep their places in both languages
+  for (const t of only(/^The size of that one case/).text) assert.match(t, /1899[\s\S]*317[\s\S]*1900[\s\S]*248[\s\S]*230/);
+  for (const t of only(/^Which ruling came first/).text) assert.match(t, /Sorgonà[\s\S]*1890[\s\S]*Truzzolillo[\s\S]*1890/);
+  for (const t of only(/^These courts had no law/).text) assert.match(t, /Article 248[\s\S]*1889|1889[\s\S]*第 248 條/);
+  // the murdered witness is named from a book seen only in excerpt, and the card says so
+  assert.deepEqual(only(/^One witness has a name/).sources, ['blood']);
+  assert.match(card.sources.blood[1], /read in excerpt/); assert.match(card.sources.blood[2], /僅讀節錄/);
+  // the women are not made accomplices by the card
+  assert.match(only(/^Living off prostitution/).text[0], /had not let themselves become accomplices/);
+  assert.match(only(/^Living off prostitution/).text[1], /未曾淪為任何罪行之同謀/);
+  // no accused, no victim of rape, no rite, no gang or place as it is today
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Auteri|Ricevuto|Albanese|Lemma|Muzzopapa|Testa\b|Giglietta|Sciarrone|Musolino|Rosarno|Taurianova|Piromalli|Pesce|initiat|blood come|入會儀式|歃血/);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };

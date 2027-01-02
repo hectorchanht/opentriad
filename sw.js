@@ -7,6 +7,7 @@ self.DAWN_OFFLINE = [
   "/battles-without-honor",
   "/brazil",
   "/britain",
+  "/calabria-trials",
   "/camorra",
   "/canada",
   "/cards.json",
