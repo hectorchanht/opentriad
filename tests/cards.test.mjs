@@ -668,6 +668,29 @@ test('the Calabria card: witnesses stay apart from the accused, each count and e
   assert.doesNotMatch(shown, /Auteri|Ricevuto|Albanese|Lemma|Muzzopapa|Testa\b|Giglietta|Sciarrone|Musolino|Rosarno|Taurianova|Piromalli|Pesce|initiat|blood come|入會儀式|歃血/);
 });
 
+test('the severed finger card: the sword story stays a story, each count keeps its year and its teller, and nothing says how it is done', () => {
+  const { card, claims, only } = open('yubitsume');
+  filmsProveNothing(claims);
+  // the explanation everyone repeats is told once, and the lab result does not turn it into a cause
+  assert.deepEqual(claims.filter((c) => c.label === 'oral').map((c) => c.text[0].slice(0, 21)), ['The usual explanation']);
+  assert.match(only(/^The hand part holds up/).text[0], /whole finger, not one joint[\s\S]*not a sword/);
+  for (const re of [/^Did women really do it/, /^But was that the reason/, /^Since when/, /^Did it then fall/, /^Did Bob ever get his finger/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // figures stay beside their years in both languages
+  for (const t of only(/^Police researchers counted in 1971/).text) assert.match(t, /1971[\s\S]*42[\s\S]*45[\s\S]*30/);
+  for (const t of only(/^Did it then fall/).text) assert.match(t, /1993[\s\S]*45[\s\S]*15[\s\S]*Hill[\s\S]*1994[\s\S]*33/);
+  for (const t of only(/^One count shows regret/).text) assert.match(t, /1992[\s\S]*367[\s\S]*140[\s\S]*126/);
+  for (const t of only(/^Hill remarks/).text) assert.match(t, /1989[\s\S]*1993[\s\S]*11\.7[\s\S]*13\.9/);
+  // the law is quoted from the Act and aims at the others
+  assert.deepEqual(only(/^In May 1993 parliament/).sources, ['law93']);
+  assert.match(only(/^In May 1993 parliament/).text[0], /not at the man who loses the finger/);
+  assert.match(only(/^In May 1993 parliament/).text[1], /所禁者是旁人，而非斷指者本人/);
+  // a book seen only in excerpt says so
+  assert.match(card.sources.okagami[1], /read in excerpt/); assert.match(card.sources.okagami[2], /僅讀節錄/);
+  // no tool, no step, no gang of today
+  const shown = [card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /knife|blade|chisel|cloth|an(a)?esthetic|tourniquet|菜刀|短刀|匕首|砧板|麻醉|白布|Yamaguchi|Inagawa|Sumiyoshi|山口組|稻川會|住吉會/i);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
