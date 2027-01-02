@@ -734,6 +734,26 @@ test('the Valachi card: what he was told stays apart from what he saw, each deni
   assert.doesNotMatch(shown, /Costanza|Santantonio|Scarpa|Ferrini|Piscopo|Riccobene|Maniaci|Scafidi|Farina|Teresa|\bknife\b|burn|blood|oath of|歃血|燒/i);
 });
 
+test('the kong-so card: no rank is given the talks, an unproved charge stays unproved, and nobody in the court cases is named', () => {
+  const { card, claims, only } = open('kong-so');
+  filmsProveNothing(claims);
+  for (const re of [/^Did one grow out/, /^So did certain ranks/, /^How typical/, /^Is the talk, then/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // the police paper makes the Straw Sandal a messenger, and the card says that our draft had it wrong
+  for (const t of only(/^Our first draft gave/).text) assert.match(t, /a messenger, not a spokesman|信差，並非發言人/);
+  // the man in the hotpot restaurant was cleared on appeal, and presence alone proves nothing
+  assert.match(only(/^In 2001 the Court of Appeal/).text[0], /not proved beyond reasonable doubt[\s\S]*not enough to prove membership/);
+  assert.match(only(/^In 2001 the Court of Appeal/).text[1], /未能毫無疑點地證實[\s\S]*不足以證明某人屬該社團/);
+  // what the officer said stays his evidence
+  for (const t of only(/^Another was told at second hand/).text) assert.match(t, /An undercover officer said|臥底警員作供稱/);
+  // a quiet ending is not called proof of peace
+  for (const t of only(/^Nobody was reported hurt/).text) assert.match(t, /may well have been a coincidence|可能只是巧合/);
+  // excerpts and partial judgments say so
+  for (const k of ['yuhai', 'fcc']) { assert.match(card.sources[k][1], /read in excerpt/); assert.match(card.sources[k][2], /僅讀/); }
+  for (const k of ['hc949', 'ca240']) { assert.match(card.sources[k][1], /the part vLex shows free/); assert.match(card.sources[k][2], /免費顯示部分/); }
+  const shown = [card.title, card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Liu Chi Fung|Lam Wing Sum|Ng Wing Ho|Wong Sing Chi|廖子鳳|林永森|伍偉浩|郭堅國|譚小明|羅文周|李嘉軒|蔡家輝|全一志|新義安|和勝和|14K|Sun Yee On|Wo Shing Wo/);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };

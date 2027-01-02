@@ -27,6 +27,7 @@ self.DAWN_OFFLINE = [
   "/italy",
   "/japan",
   "/kobe-docks",
+  "/kong-so",
   "/korea",
   "/mexico-colombia",
   "/oaths",
