@@ -42,6 +42,7 @@ self.DAWN_OFFLINE = [
   "/valachi",
   "/vietnam",
   "/words",
+  "/yakuza-screen",
   "/young-and-dangerous",
   "/yubitsume",
   "https://dawnstudio.app/lib/dawn-lang/v1/dawn-lang.js",

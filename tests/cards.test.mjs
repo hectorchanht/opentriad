@@ -800,6 +800,25 @@ test('the undercover card: evidence is not guilt, thin research stays thin, and 
   assert.doesNotMatch(shown, /\bsinging\b|\bsang to\b|唱歌|guardian|監護人|headmaster|校長/i);
 });
 
+test('the yakuza-screen card: partial readings say so, nobody is called guilty, and no society or family member is named', () => {
+  const { card, claims, only } = open('yakuza-screen');
+  filmsProveNothing(claims);
+  for (const re of [/^So was it a cinema of rebels/, /^Did the film feed the gang/, /^Did the makers ask/, /^Is that a memory/]) assert.equal(only(re).label, 'uncertain', String(re));
+  // a game is fiction like a film
+  for (const re of [/^The pattern, in/, /^Yakuza, in Japanese/]) assert.equal(only(re).label, 'fiction', String(re));
+  // the search was on a suspicion, and its outcome was not found
+  assert.match(only(/^Two films about that boss/).text[0], /suspected offence/);
+  assert.match(only(/^Did the film feed the gang/).text[0], /did not find how the case ended, so this card calls nobody guilty/);
+  assert.match(only(/^Did the film feed the gang/).text[1], /未查得此案結果，故不指任何人有罪/);
+  // the yearbooks disagree on the sum, and both figures stay
+  assert.match(only(/^Behind the vouchers/).text[0], /100 million[\s\S]*120 million/);
+  assert.match(only(/^Behind the vouchers/).text[1], /一億日圓[\s\S]*一億二千萬/);
+  assert.match(only(/^In October 1978/).text[0], /He did not mention films/);
+  for (const k of ['journal', 'kj73', 'asahi75', 'kj75', 'hyakka75', 'mainichi75', 'nikaido']) { assert.match(card.sources[k][1], /read in excerpt/); assert.match(card.sources[k][2], /僅讀節錄/); }
+  const shown = [card.title, card.intro, card.description, ...claims.map((c) => c.text), ...Object.values(card.sources).map((s) => s.slice(1))].flat().join(' ');
+  assert.doesNotMatch(shown, /Yamaguchi-gumi|山口組|Sumiyoshi|住吉|Taoka|田岡|Okada|岡田|Shund[oō]|俊藤|Japan Trade|ジャパン・トレード/i);
+});
+
 test('home counts every founding chapter that has a card, so a new chapter needs no new sentence', () => {
   const d = copy(), one = d.cards.find((c) => c.slug === 'america');
   const last = () => { const { en, zh } = table(build(d, index)['index.html']); return [en.statusBody, zh.statusBody]; };
